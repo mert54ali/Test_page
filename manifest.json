@@ -1,0 +1,24 @@
+{
+  "name": "Uluslararası Örgütler Test",
+  "short_name": "UÖ Test",
+  "description": "80 soruluk havuzdan 6 gruptan 4'er soruluk (24 soru) rastgele test uygulaması",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#1d4ed8",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

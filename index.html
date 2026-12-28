@@ -1,0 +1,3563 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="UÖ Test">
+  <meta name="theme-color" content="#2563EB" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B1120" media="(prefers-color-scheme: dark)">
+  <meta name="format-detection" content="telephone=no">
+  <title>Uluslararası Örgütler Test</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" type="image/png" href="icon-180.png">
+  <style>
+    :root {
+      --bg: #F2F4F8;
+      --bg-elevated: #FFFFFF;
+      --card: #FFFFFF;
+      --card-subtle: #F8FAFC;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #0F172A;
+      --text-secondary: #475569;
+      --muted: #64748B;
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --accent-soft: #DBEAFE;
+      --accent-text: #1E40AF;
+      --correct: #16A34A;
+      --correct-soft: #DCFCE7;
+      --correct-border: #86EFAC;
+      --correct-text: #14532D;
+      --wrong: #DC2626;
+      --wrong-soft: #FEE2E2;
+      --wrong-border: #FCA5A5;
+      --wrong-text: #7F1D1D;
+      --warn: #D97706;
+      --warn-soft: #FEF3C7;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-sheet: 0 -8px 36px rgba(15, 23, 42, 0.18);
+      --backdrop: rgba(15, 23, 42, 0.45);
+      --topbar-bg: rgba(242, 244, 248, 0.84);
+      --bottombar-bg: rgba(242, 244, 248, 0.88);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B1120;
+      --bg-elevated: #111827;
+      --card: #1E293B;
+      --card-subtle: #162032;
+      --border: #334155;
+      --border-strong: #475569;
+      --text: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --muted: #94A3B8;
+      --accent: #3B82F6;
+      --accent-hover: #60A5FA;
+      --accent-soft: rgba(59, 130, 246, 0.2);
+      --accent-text: #93C5FD;
+      --correct: #22C55E;
+      --correct-soft: rgba(34, 197, 94, 0.16);
+      --correct-border: rgba(34, 197, 94, 0.5);
+      --correct-text: #86EFAC;
+      --wrong: #EF4444;
+      --wrong-soft: rgba(239, 68, 68, 0.16);
+      --wrong-border: rgba(239, 68, 68, 0.5);
+      --wrong-text: #FCA5A5;
+      --warn: #F59E0B;
+      --warn-soft: rgba(245, 158, 11, 0.18);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
+      --shadow-sheet: 0 -10px 40px rgba(0, 0, 0, 0.55);
+      --backdrop: rgba(0, 0, 0, 0.65);
+      --topbar-bg: rgba(11, 17, 32, 0.82);
+      --bottombar-bg: rgba(11, 17, 32, 0.88);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      height: 100%;
+      background-color: var(--bg);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      overscroll-behavior-y: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* App Shell */
+    .app {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--topbar-bg);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding-top: var(--safe-top);
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+    }
+
+    .topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 10px 16px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563EB, #0F172A);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      height: 38px;
+      min-width: 38px;
+      padding: 0 11px;
+      border-radius: 11px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .icon-btn.primary-tint {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent-text);
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      height: 3px;
+      width: 100%;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #60A5FA);
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Main Content Container */
+    .main {
+      flex: 1;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 16px calc(106px + var(--safe-bottom));
+      padding-left: calc(16px + var(--safe-left));
+      padding-right: calc(16px + var(--safe-right));
+    }
+
+    .main.results-mode {
+      padding-bottom: calc(36px + var(--safe-bottom));
+    }
+
+    /* Quiz Status Row */
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .q-counter {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .q-counter .mode-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .q-counter .mode-pill.retry {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .score-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pill.correct {
+      background: var(--correct-soft);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    .pill.wrong {
+      background: var(--wrong-soft);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .pill.nav-pill {
+      cursor: pointer;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border-color: transparent;
+    }
+
+    .pill.nav-pill:active {
+      transform: scale(0.96);
+    }
+
+    /* Question Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 20px 18px;
+    }
+
+    .question-card {
+      animation: fadeSlideIn 0.22s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      min-height: 24px;
+    }
+
+    .q-index-tag {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .q-group-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      max-width: 68%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .question-text {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.52;
+      color: var(--text);
+      margin: 0 0 18px;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    /* Options */
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--card-subtle);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .option-btn:not(:disabled):active {
+      transform: scale(0.985);
+    }
+
+    @media (hover: hover) {
+      .option-btn:not(:disabled):hover {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+    }
+
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .option-label {
+      flex: 1;
+      font-size: 15.5px;
+      font-weight: 500;
+      line-height: 1.38;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .option-status-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .option-btn.correct {
+      border-color: var(--correct);
+      background: var(--correct-soft);
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--correct);
+      border-color: var(--correct);
+      color: #FFFFFF;
+    }
+
+    .option-btn.correct .option-label {
+      color: var(--correct-text);
+      font-weight: 600;
+    }
+
+    .option-btn.correct .option-status-icon {
+      color: var(--correct);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--wrong);
+      background: var(--wrong-soft);
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--wrong);
+      border-color: var(--wrong);
+      color: #FFFFFF;
+    }
+
+    .option-btn.wrong .option-label {
+      color: var(--wrong-text);
+      font-weight: 600;
+    }
+
+    .option-btn.wrong .option-status-icon {
+      color: var(--wrong);
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.58;
+    }
+
+    /* Feedback Callout */
+    .feedback {
+      margin-top: 16px;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      animation: fadeSlideIn 0.2s ease;
+    }
+
+    .feedback.correct {
+      background: var(--correct-soft);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    .feedback.wrong {
+      background: var(--wrong-soft);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .feedback-icon {
+      font-size: 18px;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .feedback-body {
+      min-width: 0;
+    }
+
+    .feedback-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .feedback-meta {
+      font-size: 13px;
+      opacity: 0.9;
+      margin: 3px 0 0;
+      line-height: 1.35;
+    }
+
+    .kbd-hint {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .kbd-hint {
+        display: none;
+      }
+    }
+
+    /* Sticky Bottom Bar */
+    .bottombar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background: var(--bottombar-bg);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(10px + var(--safe-bottom));
+      padding-left: calc(16px + var(--safe-left));
+      padding-right: calc(16px + var(--safe-right));
+    }
+
+    .bottombar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      min-height: 50px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 15.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.975);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      flex: 1;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-soft {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .btn-danger-soft {
+      background: var(--wrong-soft);
+      color: var(--wrong-text);
+    }
+
+    .btn-finish {
+      background: var(--correct);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.26);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Results Screen */
+    .results-hero {
+      text-align: center;
+      padding: 24px 18px;
+      margin-bottom: 14px;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      margin: 0 auto 14px;
+    }
+
+    .ring-svg {
+      width: 148px;
+      height: 148px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: var(--border);
+      stroke-width: 12;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 12;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-pct {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ring-fraction {
+      font-size: 13.5px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .results-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0 0 4px;
+      letter-spacing: -0.015em;
+    }
+
+    .results-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 8px;
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-val.correct { color: var(--correct); }
+    .stat-val.wrong { color: var(--wrong); }
+
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .results-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .breakdown-card {
+      margin-bottom: 14px;
+    }
+
+    .group-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .group-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .group-row:first-child {
+      padding-top: 2px;
+    }
+
+    .group-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .group-row-score {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .group-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .group-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.5s ease;
+    }
+
+    .group-bar-fill.good { background: var(--correct); }
+    .group-bar-fill.mid { background: var(--warn); }
+    .group-bar-fill.bad { background: var(--wrong); }
+
+    /* Review Filter & Items */
+    .filter-tabs {
+      display: flex;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 3px;
+      margin-bottom: 14px;
+    }
+
+    .filter-tab {
+      flex: 1;
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-tab.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review-item {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--card-subtle);
+    }
+
+    .review-item.correct {
+      border-left: 4px solid var(--correct);
+    }
+
+    .review-item.wrong {
+      border-left: 4px solid var(--wrong);
+    }
+
+    .review-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .review-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .review-badge.correct {
+      background: var(--correct-soft);
+      color: var(--correct-text);
+    }
+
+    .review-badge.wrong {
+      background: var(--wrong-soft);
+      color: var(--wrong-text);
+    }
+
+    .review-q {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 8px;
+      white-space: pre-line;
+      line-height: 1.42;
+    }
+
+    .review-ans {
+      font-size: 13px;
+      margin: 4px 0 0;
+      line-height: 1.4;
+    }
+
+    .review-ans strong {
+      font-weight: 700;
+    }
+
+    .review-ans.user-wrong {
+      color: var(--wrong-text);
+    }
+
+    .review-ans.right-ans {
+      color: var(--correct-text);
+    }
+
+    .review-topic {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Bottom Sheet / Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--backdrop);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88dvh;
+      background: var(--bg-elevated);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      box-shadow: var(--shadow-sheet);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      transform: translateY(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(16px + var(--safe-bottom));
+    }
+
+    .overlay.open .sheet {
+      transform: translateY(0);
+    }
+
+    @media (min-width: 640px) {
+      .overlay {
+        align-items: center;
+        padding: 20px;
+      }
+      .sheet {
+        border-radius: 22px;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 18px;
+        transform: translateY(20px) scale(0.98);
+      }
+      .overlay.open .sheet {
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      margin: 10px auto 4px;
+      flex-shrink: 0;
+    }
+
+    .sheet-header {
+      padding: 10px 18px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .sheet-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .sheet-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .sheet-body {
+      padding: 16px 18px 6px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .sheet-section {
+      margin-bottom: 20px;
+    }
+
+    .sheet-section:last-child {
+      margin-bottom: 4px;
+    }
+
+    .sheet-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+
+    .segmented {
+      display: flex;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg-btn {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hint-text {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 7px 0 0;
+      line-height: 1.4;
+    }
+
+    .coverage-card {
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .coverage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .coverage-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .mini-stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .mini-stat-val {
+      font-size: 18px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mini-stat-lbl {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    .iphone-tip {
+      background: var(--accent-soft);
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--accent-text);
+    }
+
+    .iphone-tip strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 13.5px;
+    }
+
+    /* Question Grid Navigator */
+    .qgrid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+
+    .qgrid-btn {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card-subtle);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .qgrid-btn.current {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .qgrid-btn.answered {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .qgrid-btn.correct {
+      background: var(--correct);
+      border-color: var(--correct);
+      color: #FFFFFF;
+    }
+
+    .qgrid-btn.wrong {
+      background: var(--wrong);
+      border-color: var(--wrong);
+      color: #FFFFFF;
+    }
+
+    .qgrid-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: #0F172A;
+      color: #F8FAFC;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    [data-theme="dark"] .toast {
+      background: #F8FAFC;
+      color: #0F172A;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Mobile spacing polish */
+    @media (max-width: 390px) {
+      .question-text { font-size: 16px; }
+      .option-label { font-size: 15px; }
+      .card { padding: 16px 14px; }
+      .btn-label-hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">UÖ</div>
+          <div class="brand-text">
+            <div class="brand-title">Uluslararası Örgütler</div>
+            <div class="brand-subtitle" id="headerSubtitle">6 Grup × 4 = 24 Soru</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" id="btnOpenSettings" aria-label="Ayarlar ve İstatistikler">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn primary-tint" id="btnNewTest" aria-label="Yeni Test Oluştur">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            <span class="btn-label-hide-sm">Yeni</span>
+          </button>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </header>
+
+    <main class="main" id="mainContainer">
+      <!-- Quiz View -->
+      <section id="quizView" aria-live="polite">
+        <div class="status-strip">
+          <div class="q-counter">
+            <span id="counterText">Soru 1 / 24</span>
+            <span class="mode-pill" id="modeBadge">Anında</span>
+          </div>
+          <div class="score-pills" id="scorePills">
+            <span class="pill correct hidden" id="liveCorrect">✓ 0</span>
+            <span class="pill wrong hidden" id="liveWrong">✗ 0</span>
+            <button type="button" class="pill nav-pill" id="btnOpenGrid" aria-label="Soru Listesi">
+              <span id="gridBtnText">Liste</span>
+            </button>
+          </div>
+        </div>
+
+        <article class="card question-card" id="questionCard">
+          <div class="question-meta">
+            <span class="q-index-tag" id="questionTag">Soru 1</span>
+            <span class="q-group-badge hidden" id="questionGroupBadge"></span>
+          </div>
+          <h1 class="question-text" id="questionText"></h1>
+          <div class="options" id="optionsContainer" role="radiogroup" aria-label="Şıklar"></div>
+          <div class="feedback hidden" id="feedbackBox" role="status">
+            <div class="feedback-icon" id="feedbackIcon"></div>
+            <div class="feedback-body">
+              <p class="feedback-title" id="feedbackTitle"></p>
+              <p class="feedback-meta" id="feedbackMeta"></p>
+            </div>
+          </div>
+        </article>
+
+        <p class="kbd-hint">Klavye: A–E (veya 1–5) şık seç • ← / → geçiş • Enter sonraki</p>
+      </section>
+
+      <!-- Results View -->
+      <section id="resultsView" class="hidden" aria-label="Test Sonuçları">
+        <div class="card results-hero">
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 140 140" aria-hidden="true">
+              <circle class="ring-bg" cx="70" cy="70" r="58"></circle>
+              <circle class="ring-fg" id="scoreRing" cx="70" cy="70" r="58" stroke-dasharray="364.42" stroke-dashoffset="364.42"></circle>
+            </svg>
+            <div class="ring-center">
+              <span class="ring-pct" id="resultPct">0%</span>
+              <span class="ring-fraction" id="resultFraction">0 / 24</span>
+            </div>
+          </div>
+          <h2 class="results-title" id="resultTitle">Tebrikler!</h2>
+          <p class="results-subtitle" id="resultSubtitle"></p>
+
+          <div class="stat-row">
+            <div class="stat-box">
+              <div class="stat-val correct" id="resCorrect">0</div>
+              <div class="stat-lbl">Doğru</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val wrong" id="resWrong">0</div>
+              <div class="stat-lbl">Yanlış</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="resTime">00:00</div>
+              <div class="stat-lbl">Süre</div>
+            </div>
+          </div>
+
+          <div class="results-actions">
+            <button type="button" class="btn btn-primary btn-block" id="btnResultNewTest">Yeni 24 Soruluk Test</button>
+            <button type="button" class="btn btn-danger-soft btn-block hidden" id="btnRetryWrong">Yanlışları Tekrar Çöz</button>
+          </div>
+        </div>
+
+        <div class="card breakdown-card" id="groupBreakdownCard">
+          <h3 class="section-title">
+            <span>6 Grup Bazlı Performans</span>
+            <span style="font-size:12px; color:var(--muted); font-weight:600;">4'er soru</span>
+          </h3>
+          <div id="groupBreakdownList"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">Soru İncelemesi</h3>
+          <div class="filter-tabs" role="tablist">
+            <button type="button" class="filter-tab active" data-filter="all" role="tab">Tümü</button>
+            <button type="button" class="filter-tab" data-filter="wrong" role="tab">Yanlışlar</button>
+            <button type="button" class="filter-tab" data-filter="correct" role="tab">Doğrular</button>
+          </div>
+          <div class="review-list" id="reviewList"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (Quiz Mode Only) -->
+    <nav class="bottombar" id="bottomBar" aria-label="Soru Gezintisi">
+      <div class="bottombar-inner">
+        <button type="button" class="btn btn-secondary" id="btnPrev" aria-label="Önceki Soru">← Önceki</button>
+        <button type="button" class="btn btn-primary" id="btnNext">Sonraki Soru →</button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Settings & Stats Sheet -->
+  <div class="overlay" id="settingsOverlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="settingsTitle">Ayarlar ve İstatistikler</h2>
+        <button type="button" class="sheet-close" id="btnCloseSettings" aria-label="Kapat">×</button>
+      </div>
+      <div class="sheet-body">
+        <div class="sheet-section">
+          <p class="sheet-label">Çözüm Modu</p>
+          <div class="segmented" id="modeSegmented">
+            <button type="button" class="seg-btn" data-mode="instant">Anında Kontrol</button>
+            <button type="button" class="seg-btn" data-mode="exam">Sınav Modu</button>
+          </div>
+          <p class="hint-text" id="modeHint"></p>
+        </div>
+
+        <div class="sheet-section">
+          <p class="sheet-label">Görünüm Teması</p>
+          <div class="segmented" id="themeSegmented">
+            <button type="button" class="seg-btn" data-theme-choice="system">Sistem</button>
+            <button type="button" class="seg-btn" data-theme-choice="light">Açık</button>
+            <button type="button" class="seg-btn" data-theme-choice="dark">Koyu</button>
+          </div>
+        </div>
+
+        <div class="sheet-section">
+          <p class="sheet-label">Soru Havuzu & İlerleme</p>
+          <div class="coverage-card">
+            <div class="coverage-top">
+              <span>Görülen Soru</span>
+              <span id="statSeenCount">0 / 80</span>
+            </div>
+            <div class="group-bar">
+              <div class="group-bar-fill" id="statSeenBar" style="width:0%"></div>
+            </div>
+            <p class="hint-text" style="margin-top:8px;">
+              Her yeni testte 6 grubun her birinden 4'er soru (toplam 24) öncelikle görülmemiş sorulardan rastgele seçilir ve şıkların yeri değiştirilir.
+            </p>
+            <div class="coverage-stats">
+              <div class="mini-stat">
+                <div class="mini-stat-val" id="statTotalTests">0</div>
+                <div class="mini-stat-lbl">Tamamlanan Test</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-val" id="statAvgScore">-%</div>
+                <div class="mini-stat-lbl">Ortalama Başarı</div>
+              </div>
+            </div>
+            <div class="history-list" id="historyList"></div>
+            <button type="button" class="btn btn-danger-soft btn-block" id="btnResetStats" style="margin-top:12px; min-height:42px; font-size:13.5px;">
+              İstatistikleri ve Rotasyonu Sıfırla
+            </button>
+          </div>
+        </div>
+
+        <div class="sheet-section">
+          <div class="iphone-tip">
+            <strong>iPhone'a Uygulama Olarak Ekle</strong>
+            Safari'de alt ortadaki <b>Paylaş (↑)</b> simgesine dokunup <b>Ana Ekrana Ekle</b> seçeneğini seç. Uygulama tam ekran açılır ve çevrimdışı da çalışır.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Question Grid Navigator Sheet -->
+  <div class="overlay" id="gridOverlay" role="dialog" aria-modal="true" aria-labelledby="gridTitle">
+    <div class="sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="gridTitle">Soru Listesi</h2>
+        <button type="button" class="sheet-close" id="btnCloseGrid" aria-label="Kapat">×</button>
+      </div>
+      <div class="sheet-body">
+        <div class="qgrid" id="qgridContainer"></div>
+        <div class="qgrid-legend" id="qgridLegend"></div>
+        <button type="button" class="btn btn-finish btn-block hidden" id="btnFinishFromGrid" style="margin-top:16px;">
+          Testi Bitir ve Değerlendir
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "id": 1,
+    "test": 1,
+    "question": "Avrupa Konseyi'nin kuruluş antlaşması ve tarihi aşağıdakilerden hangisinde sırasıyla ve birlikte verilmiştir?",
+    "options": [
+      "Londra Antlaşması-1949",
+      "Paris Antlaşması-1953",
+      "Londra Antlaşması-1995",
+      "Kopenhag Antlaşması-1953",
+      "Paris Antlaşması-1949"
+    ],
+    "answerIndex": 0,
+    "topic": "Avrupa Konseyi'nin Tarihçesi"
+  },
+  {
+    "id": 2,
+    "test": 1,
+    "question": "Avrupa Konseyi'nin karar verme organı aşağıdakilerden hangisidir?",
+    "options": [
+      "Parlamenter Asamble",
+      "Bakanlar Komitesi",
+      "Avrupa İnsan Hakları Mahkemesi",
+      "ECRI",
+      "İnsan Hakları Komiseri"
+    ],
+    "answerIndex": 1,
+    "topic": "Avrupa Konseyi Kurumları"
+  },
+  {
+    "id": 3,
+    "test": 1,
+    "question": "Üyelik kriteri olarak AİHS'nin imzalanıp onaylanmasını aşağıdakilerden hangisi belirlemiştir?",
+    "options": [
+      "BM",
+      "NATO",
+      "AB",
+      "İslam Konferansı Örgütü",
+      "AGİT"
+    ],
+    "answerIndex": 2,
+    "topic": "Avrupa İnsan Hakları Sözleşmesi"
+  },
+  {
+    "id": 4,
+    "test": 1,
+    "question": "Aşağıdakilerden hangisi Avrupa Konseyi antlaşmalarından biri değildir?",
+    "options": [
+      "Avrupa Sosyal Şartı",
+      "Avrupa İnsan Hakları Sözleşmesi",
+      "İşkencenin ve İnsanlık Dışı veya Onur Kırıcı Muamele ve Cezanın Önlenmesi Sözleşmesi",
+      "Çocuk Haklarına Dair Sözleşme",
+      "Yolsuzluğa Karşı Ceza Hukuku Sözleşmesi"
+    ],
+    "answerIndex": 3,
+    "topic": "Avrupa Konseyi'nin Faaliyetleri"
+  },
+  {
+    "id": 5,
+    "test": 1,
+    "question": "Avrupa Konseyi ve Türkiye ilişkileriyle ilgili olarak aşağıdaki ifadelerden hangisi yanlıştır?",
+    "options": [
+      "Türkiye, Ulusal Azınlıkların Korunması Çerçeve Sözleşmesi'ni imzalamamıştır.",
+      "Türkiye AİHM'te bireysel başvuru hakkını tanımaktadır.",
+      "İnsan ve azınlık hakları ikili ilişkilerin en gergin konusudur.",
+      "Türkiye hiç Avrupa Konseyi dönem başkanlığı yapmamıştır.",
+      "AİHM'de en çok davası olan ülkelerden birisi Türkiye'dir."
+    ],
+    "answerIndex": 3,
+    "topic": "Avrupa Konseyi ve Türkiye"
+  },
+  {
+    "id": 6,
+    "test": 1,
+    "question": "Avrupa Güvenlik ve İşbirliği Konferansı'nın ilk olarak ne zaman ve nerede toplandığı aşağıdakilerden hangisinde sırasıyla ve birlikte verilmiştir?",
+    "options": [
+      "1973-Moskova",
+      "1995-Varşova",
+      "1973-Helsinki",
+      "1990-Kopenhag",
+      "1992-Helsinki"
+    ],
+    "answerIndex": 2,
+    "topic": "Avrupa Güvenlik ve İşbirliği Konferansı"
+  },
+  {
+    "id": 7,
+    "test": 1,
+    "question": "Aşağıdakilerden hangisi Helsinki Nihai Senedi ilkelerinden biri değildir?",
+    "options": [
+      "Sınırların ihlal edilmezliğini kabul etmek",
+      "Egemen eşitliğe ve egemenliğe saygı göstermek",
+      "Devletler arasında işbirliği sağlamak",
+      "Kuvvet kullanmaktan veya kuvvet kullanma tehdidinden kaçınmak",
+      "İnsani güvenlik söz konusu olduğunda içişlerine müdahale etmek"
+    ],
+    "answerIndex": 4,
+    "topic": "Helsinki Nihai Senedi"
+  },
+  {
+    "id": 8,
+    "test": 1,
+    "question": "Aşağıdakilerden hangisi Soğuk Savaş sonrasında AGİK'in geçirdiği dönüşümün yönünü belirleyen belge ve tarih aşağıdakilerden hangisinde sırasıyla ve birlikte verilmiştir?",
+    "options": [
+      "Paris Şartı-1990",
+      "Budapeşte Belgesi-1994",
+      "Helsinki Belgesi-1975",
+      "İstanbul Şartı-1999",
+      "Lizbon Zirvesi-1996"
+    ],
+    "answerIndex": 0,
+    "topic": "\"Konferans\"tan \"Teşkilat\"a"
+  },
+  {
+    "id": 9,
+    "test": 1,
+    "question": "Aşağıdakilerden hangisi Demokratik Kurumlar ve İnsan Hakları Ofisi'nin faaliyet alanları içinde sayılamaz?",
+    "options": [
+      "Ulusal insan hakları kurumlarının geliştirilmesi",
+      "Ayrımcılığın önlenmesine yönelik çalışmalar yapılması",
+      "Sivil toplumun gelişiminin desteklenmesi",
+      "Seçim gözlemciliği yapılması",
+      "Silah ve insan kaçakçılığının önlenmesi"
+    ],
+    "answerIndex": 4,
+    "topic": "Operasyonel Yapı ve Kurumlar"
+  },
+  {
+    "id": 10,
+    "test": 1,
+    "question": "Türkiye AGİT'e hangi tarihte katılmıştır?",
+    "options": [
+      "1991",
+      "1973",
+      "1980",
+      "1961",
+      "2002"
+    ],
+    "answerIndex": 1,
+    "topic": "Avrupa Güvenlik ve İşbirliği Teşkilatı ve Türkiye"
+  },
+  {
+    "id": 11,
+    "test": 2,
+    "question": "Aşağıdakilerden hangisi, ALADI içinde, gelişmiş ülke kategorisine giren ülkelerden biri değildir?",
+    "options": [
+      "Bolivya",
+      "Şili",
+      "Kolombiya",
+      "Venezuela",
+      "Uruguay"
+    ],
+    "answerIndex": 0,
+    "topic": "Latin Amerika Entegrasyon Birliği"
+  },
+  {
+    "id": 12,
+    "test": 2,
+    "question": "Aşağıdakilerden hangisi MERCOSUR'un ortak üyelerinden biri değildir?",
+    "options": [
+      "Şili",
+      "Bolivya",
+      "Meksika",
+      "Ekvator",
+      "Peru"
+    ],
+    "answerIndex": 2,
+    "topic": "Güney Ortak Pazarı"
+  },
+  {
+    "id": 13,
+    "test": 2,
+    "question": "NAFTA hangi yıl yürürlüğe girmiştir?",
+    "options": [
+      "1988",
+      "1990",
+      "1992",
+      "1994",
+      "1995"
+    ],
+    "answerIndex": 3,
+    "topic": "Kuzey Amerika Serbest Ticaret Anlaşması"
+  },
+  {
+    "id": 14,
+    "test": 2,
+    "question": "APEC'in 1994'te Endonezya'da açıklanan temel hedefleri aşağıdakilerden hangisi ile anılmaktadır?",
+    "options": [
+      "Osaka Eylem Ajandası",
+      "Lima Bildirgesi",
+      "Osaka Hedefleri",
+      "Bogor Hedefleri",
+      "Moskova Hedefleri"
+    ],
+    "answerIndex": 3,
+    "topic": "Asya-Pasifik Ekonomik İşbirliği Örgütü"
+  },
+  {
+    "id": 15,
+    "test": 2,
+    "question": "Afrika Birliği Örgütü'nün en yüksek organı aşağıdakilerden hangisidir?",
+    "options": [
+      "Bakanlar Konseyi",
+      "Komisyon",
+      "Genel Kurul",
+      "Sürekli Temsilciler Meclisi",
+      "Pan-Afrika Parlamentosu"
+    ],
+    "answerIndex": 2,
+    "topic": "Afrika Birliği Örgütü"
+  },
+  {
+    "id": 16,
+    "test": 2,
+    "question": "Avrasya Ekonomik Topluluğu'nun kurucu antlaşmasında yer aldığı hâlde, hâlen yaşama geçirilmemiş olan kurumu aşağıdakilerden hangisidir?",
+    "options": [
+      "Parlamentolararası Asamble",
+      "Devletlerarası Konsül",
+      "Yüksek Temsilcilik",
+      "Entegrasyon Komitesi",
+      "Topluluk Mahkemesi"
+    ],
+    "answerIndex": 4,
+    "topic": "Avrasya Ekonomik Topluluğu"
+  },
+  {
+    "id": 17,
+    "test": 2,
+    "question": "Avrasya Ekonomik Topluluğu'nun gözlemci statüsünde üyesi aşağıdakilerden hangisidir?",
+    "options": [
+      "Moldova",
+      "Gürcistan",
+      "Türkiye",
+      "Kırgızistan",
+      "Belarus"
+    ],
+    "answerIndex": 0,
+    "topic": "Avrasya Ekonomik Topluluğu"
+  },
+  {
+    "id": 18,
+    "test": 2,
+    "question": "Aşağıdaki ülkelerden hangisi Körfez İşbirliği Konseyi'nin ticari ilişkilerinin en fazla geliştiği ülkelerden biri değildir?",
+    "options": [
+      "Kanada",
+      "ABD",
+      "Çin",
+      "Tayland",
+      "Singapur"
+    ],
+    "answerIndex": 0,
+    "topic": "Körfez İşbirliği Konseyi"
+  },
+  {
+    "id": 19,
+    "test": 2,
+    "question": "EFTA'nın temel hedefi aşağıdakilerden hangisidir?",
+    "options": [
+      "Emeğin serbest dolaşımı",
+      "Avrupa Merkez Bankası'nın kurulması",
+      "Ticaretin serbestleştirilmesi",
+      "Hizmet ve sermaye hareketliliğinin sağlanması",
+      "Üçüncü ülkelere tek bir politika izlenmesi"
+    ],
+    "answerIndex": 2,
+    "topic": "Avrupa Serbest Ticaret Birliği"
+  },
+  {
+    "id": 20,
+    "test": 2,
+    "question": "İngiltere ile birlikte EFTA'dan ayrılarak, 1973'te AET üyesi olan Avrupa devleti aşağıdakilerden hangisidir?",
+    "options": [
+      "Belçika",
+      "İspanya",
+      "Portekiz",
+      "Danimarka",
+      "Finlandiya"
+    ],
+    "answerIndex": 3,
+    "topic": "Avrupa Serbest Ticaret Birliği"
+  },
+  {
+    "id": 21,
+    "test": 3,
+    "question": "Aşağıdakilerden hangisi Bağımsız Devletler Topluluğu (BDT) üyelerini bir araya getiren ortak çıkarlardan biri değildir?",
+    "options": [
+      "Ekonomik çıkarlar",
+      "Siyasal zorunluluklar",
+      "Etnik benzerlikler",
+      "Toplumsal sorunlar",
+      "Askeri gereklilikler"
+    ],
+    "answerIndex": 2,
+    "topic": "BDT'nin Kuruluş Süreci"
+  },
+  {
+    "id": 22,
+    "test": 3,
+    "question": "Bağımsız Devletler Topluluğu üyesi olduğu halde 1990'larda ülkesinde çatışma yaşamayan devlet aşağıdakilerden hangisidir?",
+    "options": [
+      "Azerbaycan",
+      "Gürcistan",
+      "Moldova",
+      "Tacikistan",
+      "Kazakistan"
+    ],
+    "answerIndex": 4,
+    "topic": "BDT'nin Kuruluş Süreci"
+  },
+  {
+    "id": 23,
+    "test": 3,
+    "question": "Bağımsız Devletler Topluluğu'nu diğer uluslararası örgütlerden ayıran hangi özelliği aşağıdakilerden hangisidir?",
+    "options": [
+      "Üye sayısı",
+      "BM Genel Kurulu'nda gözlemci statüsü",
+      "Kurucu belgesinin olmaması",
+      "Üye devletlerin bazı organ ve kararlara katılmayabilmesi",
+      "Üyelerinin devlet dışı örgütlerden oluşması"
+    ],
+    "answerIndex": 3,
+    "topic": "BDT'nin Yapısı ve Yönetimi"
+  },
+  {
+    "id": 24,
+    "test": 3,
+    "question": "Daha önce Bağımsız Devletler Topluluğu üyesiyken bu Örgütten ayrılan devlet aşağıdakilerden hangisidir?",
+    "options": [
+      "Gürcistan",
+      "Ermenistan",
+      "Türkmenistan",
+      "Tacikistan",
+      "Özbekistan"
+    ],
+    "answerIndex": 0,
+    "topic": "BDT'nin İşlevi"
+  },
+  {
+    "id": 25,
+    "test": 3,
+    "question": "Aşağıdakilerden hangisi Şangay İşbirliği Örgütü'nün üyeleri arasında yer almaz?",
+    "options": [
+      "Kırgızistan",
+      "Türkmenistan",
+      "Kazakistan",
+      "Özbekistan",
+      "Tacikistan"
+    ],
+    "answerIndex": 1,
+    "topic": "Şangay İşbirliği Örgütü'nün Kuruluş Süreci"
+  },
+  {
+    "id": 26,
+    "test": 3,
+    "question": "\"Şangay Beşlisi\" olarak anılan oluşum aşağıdaki ülkelerden hangisinin katılımıyla \"Şangay İşbirliği Örgütü\"ne dönüşmüştür?",
+    "options": [
+      "Rusya Federasyonu",
+      "Çin",
+      "Özbekistan",
+      "Tacikistan",
+      "Türkmenistan"
+    ],
+    "answerIndex": 2,
+    "topic": "Şangay İşbirliği Örgütü'nün Kuruluş Süreci"
+  },
+  {
+    "id": 27,
+    "test": 3,
+    "question": "Aşağıdakilerden hangisi Şangay İşbirliği Örgütü'nün kuruluş amaçlarından biri değildir?",
+    "options": [
+      "Karşılıklı güveni güçlendirmek",
+      "Bölgesel barışa katkıda bulunmak",
+      "Enerji ve ulaşım alanında işbirliği yapmak",
+      "Kolektif meşru müdafaa yapmak",
+      "Adil bir uluslararası düzen kurmak"
+    ],
+    "answerIndex": 3,
+    "topic": "Şangay İşbirliği Örgütü'nün Amaç ve İlkeleri"
+  },
+  {
+    "id": 28,
+    "test": 3,
+    "question": "Aşağıdakilerden hangisi İslam İşbirliği Örgütü'nün temel ilkeleri arasında yer almaz?",
+    "options": [
+      "Üye ülkeler arasında İslami dayanışmayı güçlendirmek",
+      "Filistin halkının mücadelesine destek vermek",
+      "Üyeler arasındaki anlaşmazlıkların barışçı yoldan çözümünü sağlamak",
+      "Üye ülkelerin birbirilerinin siyasi bağımsızlığına ve toprak bütünlüğüne saygı göstermesini sağlamak",
+      "İslam ülkeleri arasında bir ortak Pazar kurmak"
+    ],
+    "answerIndex": 4,
+    "topic": "İslam İşbirliği Örgütü'nün Amaç ve İlkeleri"
+  },
+  {
+    "id": 29,
+    "test": 3,
+    "question": "Aşağıdaki İslam İşbirliği Örgütü Daimi Komitelerinden hangisinin başkanlık görevi Türkiye tarafından yürütülmektedir?",
+    "options": [
+      "İslam Kalkınma Bankası",
+      "İnsan Hakları Bağımsız Komisyonu",
+      "Uluslararası İslam Adalet Divanı",
+      "Ekonomik ve Ticari İşbirliği Daimi Komitesi",
+      "Bilim ve Teknoloji İşbirliği Daimi Komitesi"
+    ],
+    "answerIndex": 3,
+    "topic": "İslam İşbirliği Örgütü'nün Yapısı ve Yönetimi"
+  },
+  {
+    "id": 30,
+    "test": 3,
+    "question": "Aşağıdakilerden hangisi Arap Ligi'nin amaçları arasında yer almaz?",
+    "options": [
+      "Üye ülkeler arasında işbirliğini geliştirmek",
+      "Üye ülkelerin bağımsızlıklarını korumak",
+      "Ortadoğu'da büyük Arap imparatorluğunu kurmak",
+      "Üye ülkelerin egemenliklerini korumak",
+      "Üye ülkelerin politikalarını koordine etmek"
+    ],
+    "answerIndex": 2,
+    "topic": "Arap Ligi'nin Kuruluşu, Üyeleri ve Amaçları"
+  },
+  {
+    "id": 31,
+    "test": 4,
+    "question": "Aşağıdakilerden hangisi Uluslararası Af Örgütü'nün faaliyet alanı içine girmemektedir?",
+    "options": [
+      "İdam cezasının kaldırılması",
+      "Kitle imha silahlarının yayılmasının engellenmesi",
+      "İnsan onurunun korunması",
+      "Azınlık ve yerel halkların haklarının korunması",
+      "Sığınmacıların ve göçmenlerin haklarının korunması"
+    ],
+    "answerIndex": 1,
+    "topic": "Uluslararası Af Örgütü"
+  },
+  {
+    "id": 32,
+    "test": 4,
+    "question": "Aşağıdakilerden hangisi hükümet dışı uluslararası örgütler arasında yer almaz?",
+    "options": [
+      "Yeşil Barış",
+      "Dünya Sağlık Örgütü",
+      "İnsan Hakları İzleme Örgütü",
+      "Uluslararası Af Örgütü",
+      "Sınır Tanımayan Doktorlar Örgütü"
+    ],
+    "answerIndex": 1,
+    "topic": "Hükümet Dışı Uluslararası Örgütlerin Tanımı"
+  },
+  {
+    "id": 33,
+    "test": 4,
+    "question": "I. Hükümetlerarası örgütler\nII. Hükümet dışı örgütler\nIII. Devletler\nIV. Bireyler\nV. Yukarıdakilerin hepsi\nYukarıdakilerden hangisi uluslararası ilişkilerin aktörleri arasında sayılabilir?",
+    "options": [
+      "I ve II",
+      "II ve III",
+      "I, II ve III",
+      "II, III ve IV",
+      "I, II, III ve IV"
+    ],
+    "answerIndex": 4,
+    "topic": "Hükümet Dışı Uluslararası Örgütlerin Uluslararası Politikadaki Yeri"
+  },
+  {
+    "id": 34,
+    "test": 4,
+    "question": "Uluslararası Af Örgütü Temsilcilikleri'nin bulundukları ülke ile ilgili hak ihlali araştırmalarına katkıda bulunamamaları kuralına ne ad verilir?",
+    "options": [
+      "Ulusal işlem kuralı",
+      "Parson yasası",
+      "Tanıklık etme kuralı",
+      "Ülke kuralı",
+      "En çok kayrılan ülke kuralı"
+    ],
+    "answerIndex": 3,
+    "topic": "Uluslararası Af Örgütü"
+  },
+  {
+    "id": 35,
+    "test": 4,
+    "question": "Aşağıdakilerden hangisi Yeşil Barış Örgütü'nün faaliyet alanları arasında yer almaz?",
+    "options": [
+      "İklim değişikliği",
+      "Nükleer atıklar ve kirlenme",
+      "Genetiği ile oynanmış organizmalar",
+      "Fosil yakıtların kullanılmasının teşviki",
+      "Deniz canlılarının korunması"
+    ],
+    "answerIndex": 3,
+    "topic": "Yeşil Barış Örgütü"
+  },
+  {
+    "id": 36,
+    "test": 4,
+    "question": "Aşağıdakilerden hangisi BM'de danışmanlık statüsü elde etmek isteyen hükümet dışı örgütlerin sahip olması gereken özellikleri arasında yer almaz?",
+    "options": [
+      "BM amaç ve ilkelerine uygun hareket etmesi",
+      "Faaliyet alanında genel kabul görmüş ve temsil niteliğine sahip olması",
+      "Yıllık bütçesinin olması",
+      "Kurumsal varlık ve süreklilik arz etmesi",
+      "Devletler/hükümetler arası bir anlaşmayla kurulmamış olması"
+    ],
+    "answerIndex": 2,
+    "topic": "Hükümet Dışı Uluslararası Örgütlerin Tanımı"
+  },
+  {
+    "id": 37,
+    "test": 4,
+    "question": "I. Batılı devletlerin insan hakları ihlallerine yoğunlaşması\nII. Bağışçılarının önemli bir kısmının Batılı olması\nIII. Batılı devletlerin müttefiklerine daha anlayışla yaklaştığı\nIV. Kültürel-yerel değerlere dikkat edilmediği\nYukarıdakilerden hangisi Uluslararası Af Örgütü'ne yöneltilen eleştiriler arasında sayılabilir?",
+    "options": [
+      "I ve II",
+      "II ve III",
+      "I, II ve III",
+      "II, III ve IV",
+      "I, II, III ve IV"
+    ],
+    "answerIndex": 4,
+    "topic": "Uluslararası Af Örgütü'ne Yönelik Eleştiriler"
+  },
+  {
+    "id": 38,
+    "test": 4,
+    "question": "İnsan Hakları İzleme Örgütü'nün temel hedefi aşağıdakilerden hangisidir?",
+    "options": [
+      "Tespit edilen insan hakları ihlalleri ışığında, ihlalci devletler üzerinde uluslararası baskı kurulması ve ilgili devletin bu kapsamda uygun önlemler almasını sağlamak",
+      "Her yıl İnsan Hakları Savunucusu Ödülü vermek",
+      "Aktivist üyeler aracılığıyla insan haklarını ihlal eden ülkelerde direnişler gerçekleştirmek",
+      "Topladığı bağışlarla, insan hakları ihlaline uğrayanlara tazminat ödemek",
+      "BM nezdinde üye ülkelerde insan hakları ihlali denetimleri yapmak"
+    ],
+    "answerIndex": 0,
+    "topic": "İnsan Hakları İzleme Örgütü"
+  },
+  {
+    "id": 39,
+    "test": 4,
+    "question": "Gelişme yolunda olan ülkelerin Yeşil Barış'a yönelik temel eleştirisi aşağıdakilerden hangisidir?",
+    "options": [
+      "Sanayileşmiş-Batılı ülkelerin, sanayileşmeye çalışan ülkelerin bu çabalarına Yeşil Barış aracılığıyla engel olmaya çalışması",
+      "Yeşil Barış'ın sadece az gelişmiş ülkelerle ilgilenmesi",
+      "Dünya üzerinde enerji taşımacılığını ve fiyatlarını yönlendirmesi",
+      "Yeşil Barış'ın temel gıda fiyatlarına yönelik spekülasyonlar yapması",
+      "Yeşil Barış'ın kurucularının Batılı olması"
+    ],
+    "answerIndex": 0,
+    "topic": "Yeşil Barış'a Yönelik Eleştiriler"
+  },
+  {
+    "id": 40,
+    "test": 4,
+    "question": "Hükümet dışı uluslararası örgütlerin tanımı aşağıdakilerin hangisinde verilmiştir?",
+    "options": [
+      "Birden fazla ülkeden üyelerin yer aldığı sivil toplum örgütleridir.",
+      "Birden fazla ülkede şubesi bulunan sivil toplum örgütleridir.",
+      "Devletlerin kurduğu, yürüttüğü kurumların dışında ortaya çıkan uluslararası sivil yapılardır.",
+      "Yıllık bütçesi 500.000 Euro'yu aşan derneklerdir.",
+      "Belirli bir amaca yönelik faaliyet gösteren örgütlerdir."
+    ],
+    "answerIndex": 2,
+    "topic": "Hükümet Dışı Uluslararası Örgütlerin Tanımı"
+  },
+  {
+    "id": 41,
+    "test": 5,
+    "question": "2002 yılında Rusya Federasyonu, Kazakistan, Kırgızistan, Tacikistan, Belarus ve Ermenistan tarafından kurulan askeri ittifak aşağıdakilerden hangisidir?",
+    "options": [
+      "Bağımsız Devletler Topluluğu",
+      "Kolektif Güvenlik Antlaşması Örgütü",
+      "Şangay İşbirliği Örgütü",
+      "Avrasya Birliği",
+      "Kızıl Ordu"
+    ],
+    "answerIndex": 1,
+    "topic": "Çıkmış Sınav Soruları (1)"
+  },
+  {
+    "id": 42,
+    "test": 5,
+    "question": "Meşru savunma hakkı ile ilgili aşağıdaki ifadelerden hangisi yanlıştır?",
+    "options": [
+      "Üye ülkeler meşru savunma hakkı çerçevesinde orantılı kuvvet kullanmalıdır.",
+      "Silahlı saldırı sonrasında meşru savunma hakkı doğar.",
+      "Meşru savunma hakkını kullanan ülke faaliyetlerini Güvenlik Konseyi'ne bildirmek zorundadır.",
+      "Güvenlik Konseyi gerekli önlemleri aldığı anda meşru savunma hakkı sona ermek zorundadır.",
+      "Saldırıya uğrayan ülke meşru savunma hakkını tek başına kullanmalıdır."
+    ],
+    "answerIndex": 4,
+    "topic": "Çıkmış Sınav Soruları (1)"
+  },
+  {
+    "id": 43,
+    "test": 5,
+    "question": "Ülkesel devlet (teritoryal devlet) ile ilgili aşağıdaki ifadelerden hangisi yanlıştır?",
+    "options": [
+      "Ülkesel devlet için ülkesi, siyasi kimliğinin çok önemli bir parçasıdır.",
+      "Ülkesel devlet toprak açısından genişlese bile bu genişleme ülkesel devletin çekirdeğinde yer alan vatan ya da ülkeyi değiştirmez.",
+      "Ülkesel devlet için ülkesel bir sınırlılık söz konusu değildir.",
+      "Ülkesel devlet sömürgeler elde ederek genişleyebilir.",
+      "Ülkesel devlet sınırlı bir toprak üzerinde kurulmuştur ve kendi siyasi varlığını bu ülkeden alır."
+    ],
+    "answerIndex": 2,
+    "topic": "Çıkmış Sınav Soruları (1)"
+  },
+  {
+    "id": 44,
+    "test": 5,
+    "question": "Aşağıdakilerden hangisi AGİT 1999 İstanbul Zirvesi'nde kabul edilen Avrupa Güvenlik Şartı'nın ana konuları arasında yer almaz?",
+    "options": [
+      "Silahlanmanın kontrolü ve güven artırıcı önlemler",
+      "İnsan hak ve özgürlüklerine saygı",
+      "Kuvvet kullanmaktan kaçınma",
+      "Küresel salgınla mücadele",
+      "Hukukun üstünlüğü ve yolsuzlukla mücadele"
+    ],
+    "answerIndex": 3,
+    "topic": "Çıkmış Sınav Soruları (1)"
+  },
+  {
+    "id": 45,
+    "test": 5,
+    "question": "Dünya Bankası Grubu'nun 'Uluslararası İmar ve Kalkınma Bankası' (IBRD) ile 'Uluslararası Kalkınma Birliği' (IDA) arasındaki temel fark aşağıdakilerden hangisidir?",
+    "options": [
+      "IBRD siyasi risklere karşı sigorta sunarken, IDA sadece teknik destek verir.",
+      "IBRD sadece kamu projelerini finanse ederken, IDA özel sektör projelerini finanse eder.",
+      "IBRD orta gelirli ülkelere kredi verirken, IDA en yoksul ülkelere faizsiz kredi ve hibe sağlar.",
+      "IBRD uluslararası para sistemini düzenlerken, IDA sadece ticareti serbestleştirir.",
+      "IBRD kalkınma projelerini yönetirken, IDA sadece yatırım anlaşmazlıklarını çözer."
+    ],
+    "answerIndex": 2,
+    "topic": "Çıkmış Sınav Soruları (1)"
+  },
+  {
+    "id": 46,
+    "test": 5,
+    "question": "Dünya Ticaret Örgütü (WTO) bünyesindeki 'tarife dışı engeller' kavramı aşağıdakilerden hangisini ifade eder?",
+    "options": [
+      "Yabancı ülkelerden gelen mallara uygulanan kota sınırlamalarını",
+      "Sadece askeri ürünlerin ticaretine getirilen kısıtlamaları",
+      "Ülkelerin kendi para birimlerinin değerini düşürme politikalarını",
+      "Uluslararası ticareti kısıtlayan gümrük vergileri dışındaki tüm önlemleri",
+      "Sadece gümrük vergilerinin indirilmesi sürecini"
+    ],
+    "answerIndex": 3,
+    "topic": "Çıkmış Sınav Soruları (1)"
+  },
+  {
+    "id": 47,
+    "test": 5,
+    "question": "Aşağıdakilerden hangisi IMF'nin, üye ülkelerin ödemeler dengesi sorunlarına çözüm bulmalarına yardımcı olmak için kullandığı temel araçlardan biridir?",
+    "options": [
+      "Mali yardım ve teknik destek sağlamak",
+      "Doğrudan yabancı yatırım çekmek için teşvik sağlamak",
+      "Ülkeler arası sınır ötesi ticaret anlaşmaları yapmak",
+      "Ticaret anlaşmazlıklarında hakemlik yapmak",
+      "Küresel yatırım fonları oluşturmak"
+    ],
+    "answerIndex": 0,
+    "topic": "Çıkmış Sınav Soruları (1)"
+  },
+  {
+    "id": 48,
+    "test": 5,
+    "question": "Afrika Birliği'nin yürütme organı aşağıdakilerden hangisidir?",
+    "options": [
+      "Ekonomik, Sosyal ve Kültürel Konsey",
+      "Barış ve Güvenlik Konseyi",
+      "AfB Asamblesi",
+      "Pan-Afrika Parlamentosu",
+      "Afrika Birliği Komisyonu"
+    ],
+    "answerIndex": 4,
+    "topic": "Çıkmış Sınav Soruları (1)"
+  },
+  {
+    "id": 49,
+    "test": 5,
+    "question": "Avrasya Ekonomik Topluluğu üyesi olmayan ancak Avrasya Ekonomik Birliği'ne dahil olan ülke aşağıdakilerden hangisidir?",
+    "options": [
+      "Ermenistan",
+      "Moldova",
+      "Ukrayna",
+      "Özbekistan",
+      "Tacikistan"
+    ],
+    "answerIndex": 0,
+    "topic": "Çıkmış Sınav Soruları (1)"
+  },
+  {
+    "id": 50,
+    "test": 5,
+    "question": "Asya-Pasifik Ekonomik İşbirliği Örgütü (APEC) için 'OECD'nin Asya versiyonu' benzetmesi yapılmasının temel nedeni aşağıdakilerden hangisidir?",
+    "options": [
+      "APEC'in de OECD gibi sadece gelişmiş ülkeleri kapsaması",
+      "APEC'in de OECD gibi ortak bir para birimi oluşturma hedefi gütmesi",
+      "Her iki örgütün de küreselleşme sürecinde serbest piyasa ekonomisinin etkin işleyişini amaçlaması ve diyalog yoluyla işbirliğini benimsemesi",
+      "APEC'in de OECD gibi zorlayıcı yasal yükümlülükler getirmesi",
+      "APEC'in de OECD gibi siyasi ve güvenlik konularına odaklanması"
+    ],
+    "answerIndex": 2,
+    "topic": "Çıkmış Sınav Soruları (1)"
+  },
+  {
+    "id": 51,
+    "test": 5,
+    "question": "Afrika Birliği'nin (AfB) üye devletlerin iç işlerine karışılmaması prensibini belirli durumlarda askıya alabilmesine dayanak olan temel ilkesi aşağıdakilerden hangisidir?",
+    "options": [
+      "Demokratik kurumları güçlendirmek",
+      "Ekonomik kalkınmayı hızlandırmak",
+      "Savaş suçları, soykırım veya insanlığa karşı suçların varlığı",
+      "Siyasi istikrarı sağlamak",
+      "Bölgesel ticaret hacmini artırmak"
+    ],
+    "answerIndex": 2,
+    "topic": "Çıkmış Sınav Soruları (1)"
+  },
+  {
+    "id": 52,
+    "test": 5,
+    "question": "Bir ülkenin İslam İşbirliği Örgütü'ne üyelik başvurusu yapabilmesi için sağlaması gereken koşul aşağıdakilerden hangisidir?",
+    "options": [
+      "Müslüman nüfus barındıran ve üye olmak isteyen her ülke",
+      "İsrail devletini resmen tanımayan her ülke",
+      "Müslüman Arap ülkeleri",
+      "BM üyesi ve nüfusunun çoğunluğu Müslüman olan ülkeler",
+      "Ortadoğu'da yer alan Müslüman devletler"
+    ],
+    "answerIndex": 3,
+    "topic": "Çıkmış Sınav Soruları (1)"
+  },
+  {
+    "id": 53,
+    "test": 5,
+    "question": "Arap Birliği'ni diğer uluslararası örgütlerden farklı kılan en önemli özelliği aşağıdakilerden hangisidir?",
+    "options": [
+      "Üye ülke sayısının çok fazla olması",
+      "Sadece Arap devletlerinin üye olabilmesi",
+      "Üyelikten ayrılmanın mümkün olmaması",
+      "Kurucu ülkelerin dışında üyeliğe yeni kabulün olmaması",
+      "Üyelerinin hiçbirinin birbiriyle sınır komşusu olmaması"
+    ],
+    "answerIndex": 1,
+    "topic": "Çıkmış Sınav Soruları (1)"
+  },
+  {
+    "id": 54,
+    "test": 5,
+    "question": "Aşağıdakilerden hangisi Bağımsız Devletler Topluluğu üyeleri arasında yaşanan sorunlardan biridir?",
+    "options": [
+      "Örgütün esnek yapısı",
+      "Çin'in üyeliği üzerindeki tartışma",
+      "Bütün eski Sovyet coğrafyasını kapsamaması",
+      "Rusya'nın Topluluk üzerindeki ağırlığı",
+      "Devlet başkanları arasındaki anlaşmazlıklar"
+    ],
+    "answerIndex": 3,
+    "topic": "Çıkmış Sınav Soruları (1)"
+  },
+  {
+    "id": 55,
+    "test": 5,
+    "question": "Şangay İşbirliği Örgütü'nün en üst karar alma organı aşağıdakilerden hangisidir?",
+    "options": [
+      "Askeri Konsey",
+      "Devlet Başkanları Konseyi",
+      "Dışişleri Bakanları Konseyi",
+      "Hükümet Başkanları Konseyi",
+      "Ulusal Koordinatörler Konseyi"
+    ],
+    "answerIndex": 1,
+    "topic": "Çıkmış Sınav Soruları (1)"
+  },
+  {
+    "id": 56,
+    "test": 5,
+    "question": "Yeşil Barış'ın temel eylem biçimi olarak tanımlanan ve itiraz edilen uygulamaların olduğu mekânlarda hazır bulunarak veya pasif direniş yöntemleriyle konunun gündeme getirilmesi hedeflenen yönteme ne ad verilir?",
+    "options": [
+      "Analiz etme",
+      "Tanıklık etme",
+      "İnceleme",
+      "Gözlemleme",
+      "Bildirimde bulunma"
+    ],
+    "answerIndex": 1,
+    "topic": "Çıkmış Sınav Soruları (1)"
+  },
+  {
+    "id": 57,
+    "test": 5,
+    "question": "Hükümet dışı uluslararası örgütleri tanımlarken sıkça kullanılan iki temel ölçüt aşağıdakilerden hangisidir?",
+    "options": [
+      "Kâr amacı gütmeme ve uluslararası toplumsal yarar gütme",
+      "Devletlerarası anlaşmalar ve resmiyet kazanma",
+      "Üye devletlerin ekonomik katkısı ve siyasi nüfuz",
+      "Gönüllülük esası ve ulusal egemenliğin korunması",
+      "Ticarî faaliyetlere izin verme ve kâr paylaşımı"
+    ],
+    "answerIndex": 0,
+    "topic": "Çıkmış Sınav Soruları (1)"
+  },
+  {
+    "id": 58,
+    "test": 5,
+    "question": "Uluslararası Kızılhaç Komitesi'nin kurucusu olarak kabul edilen kişi aşağıdakilerden hangisidir?",
+    "options": [
+      "Jim Bohlen",
+      "Paul Cote",
+      "Irving Stowe",
+      "Alfred Nobel",
+      "Hanry Dunant"
+    ],
+    "answerIndex": 4,
+    "topic": "Çıkmış Sınav Soruları (1)"
+  },
+  {
+    "id": 59,
+    "test": 5,
+    "question": "Uluslararası Kızılhaç Komitesi'nin (ICRC) statüsü ile ilgili aşağıdaki ifadelerden hangisi doğrudur?",
+    "options": [
+      "Aslında bir İsviçre kuruluşudur.",
+      "Tamamen bağımsız bir uluslararası örgüttür.",
+      "Devletlerarası anlaşmalarla kurulmuştur.",
+      "Birleşmiş Milletler'in bir alt koludur.",
+      "Sadece Avrupa ülkelerinde faaliyet gösterir."
+    ],
+    "answerIndex": 0,
+    "topic": "Çıkmış Sınav Soruları (1)"
+  },
+  {
+    "id": 60,
+    "test": 5,
+    "question": "Dış ticarete konu olan sınai mülkiyet hakları ve telif, marka hakları DTÖ bünyesinde hangi anlaşma ile düzenlenmiştir?",
+    "options": [
+      "TRIPS",
+      "GATS",
+      "GATT",
+      "Ticarette Teknik Engeller Anlaşması",
+      "Bretton Woods Anlaşması"
+    ],
+    "answerIndex": 0,
+    "topic": "Çıkmış Sınav Soruları (1)"
+  },
+  {
+    "id": 61,
+    "test": 6,
+    "question": "Aşağıdakilerden hangisi BM'nin insan hakları temelinde oluşturduğu en önemli belgelerden biridir?",
+    "options": [
+      "Temel Haklar Şartı",
+      "İnsan Hakları Evrensel Bildirgesi",
+      "Paris Barış Antlaşması",
+      "Viyana Sözleşmesi",
+      "Avrupa İnsan Hakları Sözleşmesi"
+    ],
+    "answerIndex": 1,
+    "topic": "Çıkmış Sınav Soruları (2)"
+  },
+  {
+    "id": 62,
+    "test": 6,
+    "question": "Bağımsız Devletler Topluluğu içinde barışı korumaya yönelik ilk operasyonun gerçekleştirildiği ülke aşağıdakilerden hangisidir?",
+    "options": [
+      "Gürcistan",
+      "Moldova",
+      "Belarus",
+      "Kazakistan",
+      "Tacikistan"
+    ],
+    "answerIndex": 4,
+    "topic": "Çıkmış Sınav Soruları (2)"
+  },
+  {
+    "id": 63,
+    "test": 6,
+    "question": "Federalist yaklaşıma göre uluslararası bütünleşmenin nihai hedefi aşağıdakilerden hangisidir?",
+    "options": [
+      "Serbest ticaretin önündeki engellerin kaldırılması",
+      "Bölgesel büyük federal devletlerin kurulması",
+      "Ekonomilerin bütünleşmesi",
+      "İşbirliğinin artması",
+      "Karşılıklı bağımlılığın artması"
+    ],
+    "answerIndex": 1,
+    "topic": "Çıkmış Sınav Soruları (2)"
+  },
+  {
+    "id": 64,
+    "test": 6,
+    "question": "Avrupa Konseyi'nin hukuk mekanizmalarına uyum sağlamayan bir üye devlete yönelik en ağır yaptırımı aşağıdakilerden hangisidir?",
+    "options": [
+      "Avrupa Konseyi Zirvesi'nde uyarı kararı almak",
+      "Parlamenter Meclisi'nde oy hakkını askıya almak",
+      "İnsan Hakları Komiserliği tarafından rapor yayımlamak",
+      "Bakanlar Komitesi tarafından üyeliğinin askıya alınması veya ihraç edilmesi",
+      "Venedik Komisyonu tarafından anayasal reform önerileri sunmak"
+    ],
+    "answerIndex": 3,
+    "topic": "Çıkmış Sınav Soruları (2)"
+  },
+  {
+    "id": 65,
+    "test": 6,
+    "question": "Ekonomik İşbirliği ve Kalkınma Örgütü'nün temel amacı aşağıdakilerden hangisidir?",
+    "options": [
+      "Küresel askeri işbirliği sağlamak",
+      "Gelişmekte olan ülkelere finansal yardım sağlamak",
+      "Sadece Avrupa ülkeleri arasında ticareti desteklemek",
+      "Üye ülkeler arasında ekonomik kalkınmayı teşvik etmek",
+      "IMF politikalarını belirlemek"
+    ],
+    "answerIndex": 3,
+    "topic": "Çıkmış Sınav Soruları (2)"
+  },
+  {
+    "id": 66,
+    "test": 6,
+    "question": "Gümrük Tarifeleri ve Ticaret Genel Anlaşması (GATT) ile Dünya Ticaret Örgütü (DTÖ) arasındaki temel fark aşağıdakilerden hangisidir?",
+    "options": [
+      "GATT bir anlaşma, DTÖ ise bir uluslararası örgüttür.",
+      "DTÖ yalnızca sanayi ürünleri ticaretini kapsarken, GATT tüm sektörleri kapsar.",
+      "GATT üye ülkeler arasında ticaret engellerini artırmıştır.",
+      "DTÖ'nün bağlayıcı hukuki yaptırım gücü yoktur.",
+      "DTÖ, GATT'tan önce kurulmuştur."
+    ],
+    "answerIndex": 0,
+    "topic": "Çıkmış Sınav Soruları (2)"
+  },
+  {
+    "id": 67,
+    "test": 6,
+    "question": "Özel sektöre kredi sağlayarak veya firmalara ortak olarak finansman desteği sağlayan Dünya Bankası kuruluşu aşağıdakilerden hangisidir?",
+    "options": [
+      "Uluslararası Kalkınma Birliği",
+      "Uluslararası İmar ve Kalkınma Bankası",
+      "Çok Taraflı Yatırım Garanti Ajansı",
+      "Ekonomik İşbirliği ve Kalkınma Örgütü",
+      "Uluslararası Finans Kurumu"
+    ],
+    "answerIndex": 4,
+    "topic": "Çıkmış Sınav Soruları (2)"
+  },
+  {
+    "id": 68,
+    "test": 6,
+    "question": "Dünya Bankası Grubu içinde yoksul ülkelere faizsiz kredi ve hibe sağlayan kuruluş aşağıdakilerden hangisidir?",
+    "options": [
+      "Uluslararası Kalkınma Birliği",
+      "Ekonomik İşbirliği ve Kalkınma Örgütü",
+      "Uluslararası Finans Kurumu",
+      "Uluslararası İmar ve Kalkınma Bankası",
+      "Çok Taraflı Yatırım Garanti Ajansı"
+    ],
+    "answerIndex": 0,
+    "topic": "Çıkmış Sınav Soruları (2)"
+  },
+  {
+    "id": 69,
+    "test": 6,
+    "question": "Avrasya Ekonomik Birliği'nin temel hedefi aşağıdakilerden hangisidir?",
+    "options": [
+      "Üyeleri arasında bir Ortak Pazar yaratmak",
+      "Ticareti serbestleştirmek",
+      "Serbest ticaret bölgesi kurmak",
+      "Kolektif güvenlik örgütü olmak",
+      "Yasa dışı göçü önlemek"
+    ],
+    "answerIndex": 0,
+    "topic": "Çıkmış Sınav Soruları (2)"
+  },
+  {
+    "id": 70,
+    "test": 6,
+    "question": "\"------, üye ülkeler arasında tam ekonomik entegrasyonu sağlamayı ve ortak ekonomi politikaları belirlemeyi amaçlayan en ileri düzeydeki bütünleşme modelidir.\"\nYukarıdaki cümlede yer alan boşluğu aşağıdakilerden hangisi doğru şekilde tamamlar?",
+    "options": [
+      "Küreselleşme",
+      "Serbest Ticaret Bölgesi",
+      "Ekonomik Birlik",
+      "Ticaret Paktı",
+      "Gümrük Birliği"
+    ],
+    "answerIndex": 2,
+    "topic": "Çıkmış Sınav Soruları (2)"
+  },
+  {
+    "id": 71,
+    "test": 6,
+    "question": "Ekonomik bütünleşmeler üyeler arasında serbest ticaretin önündeki engelleri azaltmak veya tamamen ortadan kaldırmak amaçlandığı için izlenecek ekonomi politikalarının uyumu gerekmektedir.\nBuna göre ekonomik bütünleşmelerin hükümetlerarası işbirliği örgütlerinden temel farkı aşağıdakilerden hangisidir?",
+    "options": [
+      "Ülkelerin tamamen bağımsız hareket etmesi",
+      "Üye ülkelerin ulusal egemenlik yetkilerini paylaşması",
+      "Gümrük vergilerinin artırılması",
+      "Ekonomik ilişkilerin sınırlandırılması",
+      "Ticaret anlaşmalarının tek taraflı olması"
+    ],
+    "answerIndex": 1,
+    "topic": "Çıkmış Sınav Soruları (2)"
+  },
+  {
+    "id": 72,
+    "test": 6,
+    "question": "\"Latin Amerika ülkeleri ekonomik bütünleşmeler aracılığıyla hem egemenliklerini güçlendirmeyi hem de ------ hedeflemişlerdir.\"\nYukarıdaki cümlede yer alan boşluğu aşağıdakilerden hangisi doğru şekilde tamamlar?",
+    "options": [
+      "Tarıma dayalı ekonomilerini geliştirmeyi",
+      "ABD ile birleşmeyi",
+      "Dış borçlarını artırmayı",
+      "Bölgesel çatışmaları körüklemeyi",
+      "Ekonomik gelişmeyi yakalamayı"
+    ],
+    "answerIndex": 4,
+    "topic": "Çıkmış Sınav Soruları (2)"
+  },
+  {
+    "id": 73,
+    "test": 6,
+    "question": "İslam İşbirliği Örgütü'nün Kurucu Metninde Örgüt'ün Genel Sekreterliği'nin merkezinin Kudüs kurtulana ve ebedi merkez olana kadar hangi şehirde olacağı belirtilmiştir?",
+    "options": [
+      "Riyad",
+      "Kahire",
+      "Gazze",
+      "Cidde",
+      "Tahran"
+    ],
+    "answerIndex": 3,
+    "topic": "Çıkmış Sınav Soruları (2)"
+  },
+  {
+    "id": 74,
+    "test": 6,
+    "question": "Arap Birliği'nin merkezi aşağıdaki şehirlerden hangisindedir?",
+    "options": [
+      "Tahran",
+      "Riyad",
+      "Kahire",
+      "Rabat",
+      "Kudüs"
+    ],
+    "answerIndex": 2,
+    "topic": "Çıkmış Sınav Soruları (2)"
+  },
+  {
+    "id": 75,
+    "test": 6,
+    "question": "Rusya ile yaşadığı çatışma sonucu Bağımsız Devletler Topluluğu'ndan ayrılan ülke aşağıdakilerden hangisidir?",
+    "options": [
+      "Azerbaycan",
+      "Ermenistan",
+      "Gürcistan",
+      "Belarus",
+      "Türkmenistan"
+    ],
+    "answerIndex": 2,
+    "topic": "Çıkmış Sınav Soruları (2)"
+  },
+  {
+    "id": 76,
+    "test": 6,
+    "question": "İslam İşbirliği Örgütü üyeleri coğrafi olarak Asya, Afrika ve Avrupa kıtalarına yayılmış olup ekonomik olarak büyük farklılıklar göstermektedir.\nBu durum Örgüt için hangi sonucu doğurmuştur?",
+    "options": [
+      "Üye ülkelerin aynı siyasi sistemleri benimsemesini sağlamıştır.",
+      "İİÖ'nün bir askeri ittifaka dönüşmesine neden olmuştur.",
+      "Üyeler arasında güçlü bir ekonomik birlik oluşturmuştur.",
+      "Örgütün uluslararası politikada güçlü bir aktör olmasını zorlaştırmıştır.",
+      "Üye ülkelerin ekonomik iş birliği anlaşmaları imzalamasını hızlandırmıştır."
+    ],
+    "answerIndex": 3,
+    "topic": "Çıkmış Sınav Soruları (2)"
+  },
+  {
+    "id": 77,
+    "test": 6,
+    "question": "Aşağıdaki durumlardan hangisinde bir hükümet dışı örgüt, gönüllülük ilkesine aykırı hareket etmiş olacaktır?",
+    "options": [
+      "Aidat toplaması",
+      "Üyelerine kâr payı dağıtması",
+      "Bağış alması",
+      "Kazanç getirici faaliyetlerde bulunması",
+      "Ekonomik faaliyetlerde bulunması"
+    ],
+    "answerIndex": 1,
+    "topic": "Çıkmış Sınav Soruları (2)"
+  },
+  {
+    "id": 78,
+    "test": 6,
+    "question": "Aşağıdakilerden hangisi Yeşil Barış Örgütü'nün çalışma yürüttüğü temel konular arasında yer almaz?",
+    "options": [
+      "Göç",
+      "İklim değişikliği",
+      "Nükleer silahlanma",
+      "Zehirli kimyasallar",
+      "Genleri ile oynanmış organizmalar"
+    ],
+    "answerIndex": 0,
+    "topic": "Çıkmış Sınav Soruları (2)"
+  },
+  {
+    "id": 79,
+    "test": 6,
+    "question": "Uluslararası Af Örgütü'nün kendisini benzer birçok hükümet dışı örgütten ayıran en önemli çalışma ilkesi aşağıdakilerden hangisidir?",
+    "options": [
+      "Yönetim organlarının olmaması",
+      "Şubelerinin olmaması",
+      "Ülke kuralı",
+      "Temel ilkelerinin bulunmaması",
+      "Esnek örgütlenme"
+    ],
+    "answerIndex": 2,
+    "topic": "Çıkmış Sınav Soruları (2)"
+  },
+  {
+    "id": 80,
+    "test": 6,
+    "question": "BM Antlaşması'nın 71. maddesinde hükümet dışı örgütlerin tanımlanma biçimi aşağıdakilerden hangisidir?",
+    "options": [
+      "Resmi dernekler",
+      "Yasal örgütler",
+      "Anayasal kuruluşlar",
+      "Bölgesel örgütler",
+      "Sivil toplum kuruluşları"
+    ],
+    "answerIndex": 4,
+    "topic": "Çıkmış Sınav Soruları (2)"
+  }
+];
+
+    const GROUP_NAMES = {
+      1: '1. Test (Avrupa Konseyi & AGİT)',
+      2: '2. Test (Bölgesel Örgütler)',
+      3: '3. Test (BDT, ŞİÖ, İİÖ, Arap Ligi)',
+      4: '4. Test (STK / Hükümet Dışı)',
+      5: '5. Grup (Çıkmış Sorular 1)',
+      6: '6. Grup (Çıkmış Sorular 2)'
+    };
+
+    const GROUP_SHORT_NAMES = {
+      1: '1. Test',
+      2: '2. Test',
+      3: '3. Test',
+      4: '4. Test',
+      5: 'Çıkmış 1',
+      6: 'Çıkmış 2'
+    };
+
+    const GROUP_IDS = [1, 2, 3, 4, 5, 6];
+    const PER_GROUP = 4;
+    const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+    const STORAGE_KEY = 'uo_test_state_v1';
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 58;
+
+    const defaultStore = () => ({
+      settings: {
+        mode: 'instant',
+        theme: 'system'
+      },
+      seenByGroup: { '1': [], '2': [], '3': [], '4': [], '5': [], '6': [] },
+      lastTestIds: [],
+      stats: {
+        totalTests: 0,
+        totalCorrect: 0,
+        totalQuestions: 0,
+        history: []
+      }
+    });
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultStore();
+        const parsed = JSON.parse(raw);
+        const base = defaultStore();
+        return {
+          settings: {
+            mode: parsed.settings && parsed.settings.mode === 'exam' ? 'exam' : 'instant',
+            theme: parsed.settings && ['system', 'light', 'dark'].includes(parsed.settings.theme) ? parsed.settings.theme : 'system'
+          },
+          seenByGroup: Object.assign(base.seenByGroup, parsed.seenByGroup || {}),
+          lastTestIds: Array.isArray(parsed.lastTestIds) ? parsed.lastTestIds : [],
+          stats: {
+            totalTests: Number(parsed.stats && parsed.stats.totalTests) || 0,
+            totalCorrect: Number(parsed.stats && parsed.stats.totalCorrect) || 0,
+            totalQuestions: Number(parsed.stats && parsed.stats.totalQuestions) || 0,
+            history: Array.isArray(parsed.stats && parsed.stats.history) ? parsed.stats.history.slice(0, 10) : []
+          }
+        };
+      } catch (_) {
+        return defaultStore();
+      }
+    }
+
+    let store = loadStore();
+
+    function saveStore() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch (_) {
+        // Ignore storage quota / private mode issues
+      }
+    }
+
+    // Cryptographically strong unbiased random integer [0, max)
+    function randomInt(max) {
+      if (max <= 1) return 0;
+      if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+        const limit = Math.floor(0x100000000 / max) * max;
+        const buf = new Uint32Array(1);
+        let value;
+        do {
+          window.crypto.getRandomValues(buf);
+          value = buf[0];
+        } while (value >= limit);
+        return value % max;
+      }
+      return Math.floor(Math.random() * max);
+    }
+
+    // Fisher-Yates shuffle returning a new array
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = randomInt(i + 1);
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function prepareQuestion(raw) {
+      const shuffledOptions = shuffle(
+        raw.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === raw.answerIndex
+        }))
+      );
+      const correctIdx = shuffledOptions.findIndex((o) => o.isCorrect);
+      return {
+        id: raw.id,
+        test: raw.test,
+        topic: raw.topic || GROUP_NAMES[raw.test] || '',
+        question: raw.question,
+        options: shuffledOptions,
+        correctIdx
+      };
+    }
+
+    // Stratified 4x6 = 24 selection with unseen-first rotation and no immediate repeat on wrap
+    function generateQuiz() {
+      const lastSet = new Set(store.lastTestIds || []);
+      const selected = [];
+
+      for (const g of GROUP_IDS) {
+        const gKey = String(g);
+        const pool = QUESTIONS.filter((q) => q.test === g);
+        const validIds = new Set(pool.map((q) => q.id));
+        let seenList = Array.isArray(store.seenByGroup[gKey])
+          ? store.seenByGroup[gKey].filter((id) => validIds.has(id))
+          : [];
+        const seenSet = new Set(seenList);
+
+        let unseen = pool.filter((q) => !seenSet.has(q.id));
+        let picked = [];
+
+        if (unseen.length >= PER_GROUP) {
+          picked = shuffle(unseen).slice(0, PER_GROUP);
+          seenList = seenList.concat(picked.map((q) => q.id));
+        } else {
+          // Take all remaining unseen first
+          picked = shuffle(unseen);
+          const need = PER_GROUP - picked.length;
+          const pickedIds = new Set(picked.map((q) => q.id));
+
+          // Start a new rotation cycle while preferring questions not in the previous test
+          const remainingPool = pool.filter((q) => !pickedIds.has(q.id));
+          const notInLast = remainingPool.filter((q) => !lastSet.has(q.id));
+          const inLast = remainingPool.filter((q) => lastSet.has(q.id));
+
+          const fill = shuffle(notInLast).concat(shuffle(inLast)).slice(0, need);
+          picked = picked.concat(fill);
+          seenList = fill.map((q) => q.id);
+        }
+
+        store.seenByGroup[gKey] = seenList;
+        selected.push(...picked);
+      }
+
+      store.lastTestIds = selected.map((q) => q.id);
+      saveStore();
+
+      return shuffle(selected).map(prepareQuestion);
+    }
+
+    // Runtime quiz state
+    let quiz = {
+      questions: [],
+      answers: [],
+      currentIndex: 0,
+      isRetry: false,
+      finished: false,
+      startTime: Date.now(),
+      elapsedSec: 0,
+      reviewFilter: 'all'
+    };
+
+    // DOM refs
+    const els = {
+      headerSubtitle: document.getElementById('headerSubtitle'),
+      progressFill: document.getElementById('progressFill'),
+      mainContainer: document.getElementById('mainContainer'),
+      quizView: document.getElementById('quizView'),
+      resultsView: document.getElementById('resultsView'),
+      bottomBar: document.getElementById('bottomBar'),
+      counterText: document.getElementById('counterText'),
+      modeBadge: document.getElementById('modeBadge'),
+      liveCorrect: document.getElementById('liveCorrect'),
+      liveWrong: document.getElementById('liveWrong'),
+      btnOpenGrid: document.getElementById('btnOpenGrid'),
+      gridBtnText: document.getElementById('gridBtnText'),
+      questionCard: document.getElementById('questionCard'),
+      questionTag: document.getElementById('questionTag'),
+      questionGroupBadge: document.getElementById('questionGroupBadge'),
+      questionText: document.getElementById('questionText'),
+      optionsContainer: document.getElementById('optionsContainer'),
+      feedbackBox: document.getElementById('feedbackBox'),
+      feedbackIcon: document.getElementById('feedbackIcon'),
+      feedbackTitle: document.getElementById('feedbackTitle'),
+      feedbackMeta: document.getElementById('feedbackMeta'),
+      btnPrev: document.getElementById('btnPrev'),
+      btnNext: document.getElementById('btnNext'),
+      btnNewTest: document.getElementById('btnNewTest'),
+      btnOpenSettings: document.getElementById('btnOpenSettings'),
+      btnCloseSettings: document.getElementById('btnCloseSettings'),
+      settingsOverlay: document.getElementById('settingsOverlay'),
+      modeSegmented: document.getElementById('modeSegmented'),
+      modeHint: document.getElementById('modeHint'),
+      themeSegmented: document.getElementById('themeSegmented'),
+      statSeenCount: document.getElementById('statSeenCount'),
+      statSeenBar: document.getElementById('statSeenBar'),
+      statTotalTests: document.getElementById('statTotalTests'),
+      statAvgScore: document.getElementById('statAvgScore'),
+      historyList: document.getElementById('historyList'),
+      btnResetStats: document.getElementById('btnResetStats'),
+      gridOverlay: document.getElementById('gridOverlay'),
+      btnCloseGrid: document.getElementById('btnCloseGrid'),
+      qgridContainer: document.getElementById('qgridContainer'),
+      qgridLegend: document.getElementById('qgridLegend'),
+      btnFinishFromGrid: document.getElementById('btnFinishFromGrid'),
+      scoreRing: document.getElementById('scoreRing'),
+      resultPct: document.getElementById('resultPct'),
+      resultFraction: document.getElementById('resultFraction'),
+      resultTitle: document.getElementById('resultTitle'),
+      resultSubtitle: document.getElementById('resultSubtitle'),
+      resCorrect: document.getElementById('resCorrect'),
+      resWrong: document.getElementById('resWrong'),
+      resTime: document.getElementById('resTime'),
+      btnResultNewTest: document.getElementById('btnResultNewTest'),
+      btnRetryWrong: document.getElementById('btnRetryWrong'),
+      groupBreakdownCard: document.getElementById('groupBreakdownCard'),
+      groupBreakdownList: document.getElementById('groupBreakdownList'),
+      reviewList: document.getElementById('reviewList'),
+      toast: document.getElementById('toast')
+    };
+
+    // Toast helper
+    let toastTimer = null;
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2200);
+    }
+
+    // Theme handling
+    const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    function applyTheme() {
+      const pref = store.settings.theme;
+      const isDark = pref === 'dark' || (pref === 'system' && systemDarkQuery.matches);
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+
+      els.themeSegmented.querySelectorAll('.seg-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.themeChoice === pref);
+      });
+    }
+    if (systemDarkQuery.addEventListener) {
+      systemDarkQuery.addEventListener('change', () => {
+        if (store.settings.theme === 'system') applyTheme();
+      });
+    }
+
+    function formatDuration(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function startNewQuiz(showNotification = false) {
+      quiz = {
+        questions: generateQuiz(),
+        answers: new Array(GROUP_IDS.length * PER_GROUP).fill(null),
+        currentIndex: 0,
+        isRetry: false,
+        finished: false,
+        startTime: Date.now(),
+        elapsedSec: 0,
+        reviewFilter: 'all'
+      };
+      els.headerSubtitle.textContent = `6 Grup × ${PER_GROUP} = ${quiz.questions.length} Soru`;
+      showView('quiz');
+      renderQuestion(true);
+      updateStatsUI();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (showNotification) {
+        showToast('Yeni 24 soruluk test hazır (şıklar karıştırıldı)');
+      }
+    }
+
+    function startRetryWrong() {
+      const wrongRawIds = [];
+      quiz.questions.forEach((q, idx) => {
+        const ans = quiz.answers[idx];
+        if (ans === null || ans !== q.correctIdx) {
+          wrongRawIds.push(q.id);
+        }
+      });
+      if (wrongRawIds.length === 0) return;
+
+      const byId = new Map(QUESTIONS.map((q) => [q.id, q]));
+      const retryQuestions = shuffle(wrongRawIds.map((id) => byId.get(id)).filter(Boolean)).map(prepareQuestion);
+
+      quiz = {
+        questions: retryQuestions,
+        answers: new Array(retryQuestions.length).fill(null),
+        currentIndex: 0,
+        isRetry: true,
+        finished: false,
+        startTime: Date.now(),
+        elapsedSec: 0,
+        reviewFilter: 'all'
+      };
+      els.headerSubtitle.textContent = `Yanlış Tekrarı · ${retryQuestions.length} Soru`;
+      showView('quiz');
+      renderQuestion(true);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      showToast(`${retryQuestions.length} yanlış soru karıştırılarak yüklendi`);
+    }
+
+    function showView(view) {
+      const isQuiz = view === 'quiz';
+      els.quizView.classList.toggle('hidden', !isQuiz);
+      els.bottomBar.classList.toggle('hidden', !isQuiz);
+      els.resultsView.classList.toggle('hidden', isQuiz);
+      els.mainContainer.classList.toggle('results-mode', !isQuiz);
+    }
+
+    function getCounts() {
+      let correct = 0;
+      let wrong = 0;
+      let answered = 0;
+      quiz.questions.forEach((q, i) => {
+        const a = quiz.answers[i];
+        if (a !== null) {
+          answered++;
+          if (a === q.correctIdx) correct++;
+          else wrong++;
+        }
+      });
+      return { correct, wrong, answered };
+    }
+
+    function updateStatusStrip() {
+      const total = quiz.questions.length;
+      const idx = quiz.currentIndex;
+      const { correct, wrong, answered } = getCounts();
+      const mode = store.settings.mode;
+
+      els.counterText.textContent = `Soru ${idx + 1} / ${total}`;
+
+      if (quiz.isRetry) {
+        els.modeBadge.textContent = 'Tekrar';
+        els.modeBadge.className = 'mode-pill retry';
+      } else {
+        els.modeBadge.textContent = mode === 'exam' ? 'Sınav' : 'Anında';
+        els.modeBadge.className = 'mode-pill';
+      }
+
+      if (mode === 'instant') {
+        els.liveCorrect.textContent = `✓ ${correct}`;
+        els.liveWrong.textContent = `✗ ${wrong}`;
+        els.liveCorrect.classList.remove('hidden');
+        els.liveWrong.classList.remove('hidden');
+        els.gridBtnText.textContent = `Liste (${answered}/${total})`;
+      } else {
+        els.liveCorrect.classList.add('hidden');
+        els.liveWrong.classList.add('hidden');
+        els.gridBtnText.textContent = `Cevaplı: ${answered}/${total}`;
+      }
+
+      const pct = total > 0 ? (answered / total) * 100 : 0;
+      els.progressFill.style.width = `${pct}%`;
+    }
+
+    function renderQuestion(animate = false) {
+      const total = quiz.questions.length;
+      const q = quiz.questions[quiz.currentIndex];
+      const selected = quiz.answers[quiz.currentIndex];
+      const mode = store.settings.mode;
+      const reveal = mode === 'instant' && selected !== null;
+
+      if (animate) {
+        els.questionCard.style.animation = 'none';
+        void els.questionCard.offsetWidth;
+        els.questionCard.style.animation = '';
+      }
+
+      els.questionTag.textContent = `Soru ${quiz.currentIndex + 1}`;
+      if (reveal) {
+        els.questionGroupBadge.textContent = GROUP_SHORT_NAMES[q.test] || '';
+        els.questionGroupBadge.classList.remove('hidden');
+      } else {
+        els.questionGroupBadge.classList.add('hidden');
+      }
+
+      els.questionText.textContent = q.question;
+      els.optionsContainer.innerHTML = '';
+
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn';
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('aria-checked', selected === i ? 'true' : 'false');
+
+        let statusSymbol = '';
+        if (reveal) {
+          btn.disabled = true;
+          if (i === q.correctIdx) {
+            btn.classList.add('correct');
+            statusSymbol = '✓';
+          } else if (i === selected) {
+            btn.classList.add('wrong');
+            statusSymbol = '✗';
+          } else {
+            btn.classList.add('dimmed');
+          }
+        } else if (selected === i) {
+          btn.classList.add('selected');
+        }
+
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'option-letter';
+        letterSpan.textContent = LETTERS[i];
+
+        const labelSpan = document.createElement('span');
+        labelSpan.className = 'option-label';
+        labelSpan.textContent = opt.text;
+
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'option-status-icon';
+        iconSpan.setAttribute('aria-hidden', 'true');
+        iconSpan.textContent = statusSymbol;
+
+        btn.appendChild(letterSpan);
+        btn.appendChild(labelSpan);
+        btn.appendChild(iconSpan);
+        btn.addEventListener('click', () => selectOption(i));
+        els.optionsContainer.appendChild(btn);
+      });
+
+      // Feedback box (instant mode after answer)
+      if (reveal) {
+        const isCorrect = selected === q.correctIdx;
+        els.feedbackBox.className = `feedback ${isCorrect ? 'correct' : 'wrong'}`;
+        els.feedbackIcon.textContent = isCorrect ? '✓' : '✗';
+        els.feedbackTitle.textContent = isCorrect
+          ? 'Doğru cevap!'
+          : `Yanlış — Doğru cevap: ${LETTERS[q.correctIdx]}`;
+        const groupLabel = GROUP_NAMES[q.test] || '';
+        els.feedbackMeta.textContent = q.topic && q.topic !== groupLabel
+          ? `Konu: ${q.topic} · ${groupLabel}`
+          : groupLabel;
+      } else {
+        els.feedbackBox.className = 'feedback hidden';
+      }
+
+      // Bottom buttons
+      els.btnPrev.disabled = quiz.currentIndex === 0;
+      const isLast = quiz.currentIndex === total - 1;
+      const { answered } = getCounts();
+
+      els.btnNext.className = 'btn btn-primary';
+      if (mode === 'instant') {
+        if (isLast) {
+          els.btnNext.textContent = 'Sonuçları Gör';
+          els.btnNext.disabled = selected === null && answered < total;
+          if (selected !== null || answered === total) {
+            els.btnNext.className = 'btn btn-finish';
+            els.btnNext.style.flex = '1';
+          }
+        } else {
+          els.btnNext.textContent = 'Sonraki Soru →';
+          els.btnNext.disabled = false;
+        }
+      } else {
+        if (isLast) {
+          els.btnNext.textContent = answered === total ? 'Testi Bitir' : `Testi Bitir (${answered}/${total})`;
+          els.btnNext.disabled = false;
+          els.btnNext.className = 'btn btn-finish';
+          els.btnNext.style.flex = '1';
+        } else {
+          els.btnNext.textContent = 'Sonraki Soru →';
+          els.btnNext.disabled = false;
+        }
+      }
+
+      updateStatusStrip();
+    }
+
+    function selectOption(optionIdx) {
+      if (quiz.finished) return;
+      const mode = store.settings.mode;
+      if (mode === 'instant' && quiz.answers[quiz.currentIndex] !== null) return;
+
+      quiz.answers[quiz.currentIndex] = optionIdx;
+      renderQuestion(false);
+    }
+
+    function goNext() {
+      const total = quiz.questions.length;
+      if (quiz.currentIndex < total - 1) {
+        quiz.currentIndex++;
+        renderQuestion(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      // Last question -> finish quiz
+      const { answered } = getCounts();
+      if (answered < total) {
+        const unansweredCount = total - answered;
+        const ok = window.confirm(`${unansweredCount} soru boş bırakıldı. Testi yine de bitirmek istiyor musun?`);
+        if (!ok) return;
+      }
+      finishQuiz();
+    }
+
+    function goPrev() {
+      if (quiz.currentIndex > 0) {
+        quiz.currentIndex--;
+        renderQuestion(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function finishQuiz() {
+      if (quiz.finished) return;
+      quiz.finished = true;
+      quiz.elapsedSec = Math.max(1, Math.round((Date.now() - quiz.startTime) / 1000));
+
+      const total = quiz.questions.length;
+      const { correct, wrong } = getCounts();
+      const blank = total - (correct + wrong);
+      const wrongTotal = wrong + blank;
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      // Record stats only for full 24-question tests (not retry sets)
+      if (!quiz.isRetry) {
+        store.stats.totalTests += 1;
+        store.stats.totalCorrect += correct;
+        store.stats.totalQuestions += total;
+        store.stats.history.unshift({
+          date: new Date().toLocaleDateString('tr-TR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }),
+          correct,
+          total,
+          pct,
+          sec: quiz.elapsedSec
+        });
+        store.stats.history = store.stats.history.slice(0, 10);
+        saveStore();
+        updateStatsUI();
+      }
+
+      showView('results');
+      els.progressFill.style.width = '100%';
+
+      // Ring animation
+      const offset = RING_CIRCUMFERENCE * (1 - pct / 100);
+      els.scoreRing.style.stroke = pct >= 70 ? 'var(--correct)' : pct >= 50 ? 'var(--warn)' : 'var(--wrong)';
+      els.scoreRing.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          els.scoreRing.style.strokeDashoffset = String(offset);
+        });
+      });
+
+      els.resultPct.textContent = `${pct}%`;
+      els.resultFraction.textContent = `${correct} / ${total}`;
+      els.resCorrect.textContent = String(correct);
+      els.resWrong.textContent = String(wrongTotal);
+      els.resTime.textContent = formatDuration(quiz.elapsedSec);
+
+      if (pct >= 85) {
+        els.resultTitle.textContent = 'Harika sonuç!';
+        els.resultSubtitle.textContent = quiz.isRetry ? 'Yanlış yaptığın soruları büyük ölçüde kaptın.' : 'Sınava oldukça hazırsın.';
+      } else if (pct >= 65) {
+        els.resultTitle.textContent = 'İyi gidiyorsun!';
+        els.resultSubtitle.textContent = 'Birkaç tekrar ile çok daha yüksek puana çıkabilirsin.';
+      } else if (pct >= 45) {
+        els.resultTitle.textContent = 'Fena değil, devam!';
+        els.resultSubtitle.textContent = 'Aşağıdaki grup dağılımından eksik konulara odaklan.';
+      } else {
+        els.resultTitle.textContent = 'Biraz daha pratik gerek';
+        els.resultSubtitle.textContent = 'Yanlışlarını tekrar çözerek hızlıca toparlayabilirsin.';
+      }
+
+      if (wrongTotal > 0) {
+        els.btnRetryWrong.textContent = `Yanlışları Tekrar Çöz (${wrongTotal})`;
+        els.btnRetryWrong.classList.remove('hidden');
+      } else {
+        els.btnRetryWrong.classList.add('hidden');
+      }
+
+      // Group breakdown
+      els.groupBreakdownCard.classList.toggle('hidden', quiz.isRetry);
+      if (!quiz.isRetry) {
+        els.groupBreakdownList.innerHTML = '';
+        GROUP_IDS.forEach((g) => {
+          const gQuestions = quiz.questions
+            .map((q, idx) => ({ q, ans: quiz.answers[idx] }))
+            .filter((item) => item.q.test === g);
+          if (gQuestions.length === 0) return;
+
+          const gCorrect = gQuestions.filter((item) => item.ans === item.q.correctIdx).length;
+          const gPct = Math.round((gCorrect / gQuestions.length) * 100);
+          const tone = gPct >= 75 ? 'good' : gPct >= 50 ? 'mid' : 'bad';
+
+          const row = document.createElement('div');
+          row.className = 'group-row';
+          row.innerHTML = `
+            <div class="group-row-top">
+              <span>${GROUP_NAMES[g]}</span>
+              <span class="group-row-score">${gCorrect}/${gQuestions.length} (%${gPct})</span>
+            </div>
+            <div class="group-bar">
+              <div class="group-bar-fill ${tone}" style="width:${gPct}%"></div>
+            </div>
+          `;
+          els.groupBreakdownList.appendChild(row);
+        });
+      }
+
+      // Default review tab: wrongs if any, otherwise all
+      quiz.reviewFilter = wrongTotal > 0 ? 'wrong' : 'all';
+      updateFilterTabs();
+      renderReviewList();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateFilterTabs() {
+      document.querySelectorAll('.filter-tab').forEach((tab) => {
+        tab.classList.toggle('active', tab.dataset.filter === quiz.reviewFilter);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderReviewList() {
+      const items = quiz.questions.map((q, idx) => {
+        const ans = quiz.answers[idx];
+        const isCorrect = ans === q.correctIdx;
+        return { q, idx, ans, isCorrect };
+      }).filter((item) => {
+        if (quiz.reviewFilter === 'wrong') return !item.isCorrect;
+        if (quiz.reviewFilter === 'correct') return item.isCorrect;
+        return true;
+      });
+
+      els.reviewList.innerHTML = '';
+      if (items.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'hint-text';
+        empty.style.textAlign = 'center';
+        empty.style.padding = '16px 0';
+        empty.textContent = quiz.reviewFilter === 'wrong'
+          ? 'Hiç yanlışın yok, tebrikler!'
+          : 'Bu filtrede gösterilecek soru yok.';
+        els.reviewList.appendChild(empty);
+        return;
+      }
+
+      items.forEach(({ q, idx, ans, isCorrect }) => {
+        const div = document.createElement('div');
+        div.className = `review-item ${isCorrect ? 'correct' : 'wrong'}`;
+
+        const badgeLabel = isCorrect ? 'Doğru' : (ans === null ? 'Boş' : 'Yanlış');
+        const userAnsHtml = !isCorrect
+          ? `<p class="review-ans user-wrong"><strong>Senin cevabın:</strong> ${ans === null ? 'Boş bırakıldı' : `${LETTERS[ans]}) ${escapeHtml(q.options[ans].text)}`}</p>`
+          : '';
+        const rightAnsHtml = `<p class="review-ans right-ans"><strong>Doğru cevap:</strong> ${LETTERS[q.correctIdx]}) ${escapeHtml(q.options[q.correctIdx].text)}</p>`;
+        const groupText = GROUP_SHORT_NAMES[q.test] || '';
+        const topicText = q.topic && q.topic !== GROUP_NAMES[q.test] ? `${q.topic} · ${groupText}` : groupText;
+
+        div.innerHTML = `
+          <div class="review-item-head">
+            <span>Soru ${idx + 1} · ${escapeHtml(groupText)}</span>
+            <span class="review-badge ${isCorrect ? 'correct' : 'wrong'}">${badgeLabel}</span>
+          </div>
+          <p class="review-q">${escapeHtml(q.question)}</p>
+          ${userAnsHtml}
+          ${rightAnsHtml}
+          <div class="review-topic">Konu: ${escapeHtml(topicText)}</div>
+        `;
+        els.reviewList.appendChild(div);
+      });
+    }
+
+    function updateSettingsUI() {
+      const mode = store.settings.mode;
+      els.modeSegmented.querySelectorAll('.seg-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.mode === mode);
+      });
+      els.modeHint.textContent = mode === 'instant'
+        ? 'Şıkkı işaretlediğin anda doğru/yanlış ve konu bilgisi gösterilir.'
+        : 'Cevaplarını değiştirebilir, tüm soruları bitirdiğinde toplu sonuç görebilirsin.';
+    }
+
+    function updateStatsUI() {
+      const seenSet = new Set();
+      GROUP_IDS.forEach((g) => {
+        const list = store.seenByGroup[String(g)];
+        if (Array.isArray(list)) list.forEach((id) => seenSet.add(id));
+      });
+      const totalPool = QUESTIONS.length;
+      const seenCount = seenSet.size;
+      const pct = totalPool > 0 ? Math.round((seenCount / totalPool) * 100) : 0;
+
+      els.statSeenCount.textContent = `${seenCount} / ${totalPool}`;
+      els.statSeenBar.style.width = `${pct}%`;
+      els.statTotalTests.textContent = String(store.stats.totalTests);
+      els.statAvgScore.textContent = store.stats.totalQuestions > 0
+        ? `%${Math.round((store.stats.totalCorrect / store.stats.totalQuestions) * 100)}`
+        : '-%';
+
+      els.historyList.innerHTML = '';
+      store.stats.history.slice(0, 5).forEach((entry) => {
+        const row = document.createElement('div');
+        row.className = 'history-item';
+        const color = entry.pct >= 70 ? 'var(--correct)' : entry.pct >= 50 ? 'var(--warn)' : 'var(--wrong)';
+        row.innerHTML = `
+          <span style="color:var(--muted);">${escapeHtml(entry.date)}</span>
+          <span style="font-weight:700; color:${color}; font-variant-numeric:tabular-nums;">${entry.correct}/${entry.total} (%${entry.pct})</span>
+        `;
+        els.historyList.appendChild(row);
+      });
+    }
+
+    function openSheet(overlay) {
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSheet(overlay) {
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function renderGrid() {
+      const mode = store.settings.mode;
+      els.qgridContainer.innerHTML = '';
+
+      quiz.questions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'qgrid-btn';
+        btn.textContent = String(idx + 1);
+
+        const ans = quiz.answers[idx];
+        if (ans !== null) {
+          if (mode === 'instant') {
+            btn.classList.add(ans === q.correctIdx ? 'correct' : 'wrong');
+          } else {
+            btn.classList.add('answered');
+          }
+        }
+        if (idx === quiz.currentIndex) btn.classList.add('current');
+
+        btn.addEventListener('click', () => {
+          quiz.currentIndex = idx;
+          closeSheet(els.gridOverlay);
+          renderQuestion(true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        els.qgridContainer.appendChild(btn);
+      });
+
+      if (mode === 'instant') {
+        els.qgridLegend.innerHTML = `
+          <span><i class="legend-dot" style="background:var(--correct)"></i>Doğru</span>
+          <span><i class="legend-dot" style="background:var(--wrong)"></i>Yanlış</span>
+          <span><i class="legend-dot" style="background:var(--card-subtle); border:1px solid var(--border-strong)"></i>Boş</span>
+        `;
+      } else {
+        els.qgridLegend.innerHTML = `
+          <span><i class="legend-dot" style="background:var(--accent)"></i>Cevaplandı</span>
+          <span><i class="legend-dot" style="background:var(--card-subtle); border:1px solid var(--border-strong)"></i>Boş</span>
+        `;
+      }
+
+      const { answered } = getCounts();
+      const showFinish = mode === 'exam' || answered === quiz.questions.length;
+      els.btnFinishFromGrid.classList.toggle('hidden', !showFinish);
+    }
+
+    // Event bindings
+    els.btnPrev.addEventListener('click', goPrev);
+    els.btnNext.addEventListener('click', goNext);
+
+    els.btnNewTest.addEventListener('click', () => {
+      const { answered } = getCounts();
+      if (!quiz.finished && answered > 0) {
+        const ok = window.confirm('Mevcut test sıfırlanıp 6 gruptan rastgele yeni 24 soru seçilecek. Devam edilsin mi?');
+        if (!ok) return;
+      }
+      startNewQuiz(true);
+    });
+
+    els.btnResultNewTest.addEventListener('click', () => startNewQuiz(true));
+    els.btnRetryWrong.addEventListener('click', startRetryWrong);
+
+    els.btnOpenSettings.addEventListener('click', () => {
+      updateSettingsUI();
+      updateStatsUI();
+      openSheet(els.settingsOverlay);
+    });
+    els.btnCloseSettings.addEventListener('click', () => closeSheet(els.settingsOverlay));
+    els.settingsOverlay.addEventListener('click', (e) => {
+      if (e.target === els.settingsOverlay) closeSheet(els.settingsOverlay);
+    });
+
+    els.btnOpenGrid.addEventListener('click', () => {
+      renderGrid();
+      openSheet(els.gridOverlay);
+    });
+    els.btnCloseGrid.addEventListener('click', () => closeSheet(els.gridOverlay));
+    els.gridOverlay.addEventListener('click', (e) => {
+      if (e.target === els.gridOverlay) closeSheet(els.gridOverlay);
+    });
+    els.btnFinishFromGrid.addEventListener('click', () => {
+      closeSheet(els.gridOverlay);
+      const { answered } = getCounts();
+      const total = quiz.questions.length;
+      if (answered < total) {
+        const ok = window.confirm(`${total - answered} soru boş bırakıldı. Testi yine de bitirmek istiyor musun?`);
+        if (!ok) return;
+      }
+      finishQuiz();
+    });
+
+    els.modeSegmented.addEventListener('click', (e) => {
+      const btn = e.target.closest('.seg-btn');
+      if (!btn) return;
+      const newMode = btn.dataset.mode;
+      if (newMode === store.settings.mode) return;
+      store.settings.mode = newMode;
+      saveStore();
+      updateSettingsUI();
+      if (!quiz.finished) renderQuestion(false);
+      showToast(newMode === 'exam' ? 'Sınav modu açıldı' : 'Anında kontrol modu açıldı');
+    });
+
+    els.themeSegmented.addEventListener('click', (e) => {
+      const btn = e.target.closest('.seg-btn');
+      if (!btn) return;
+      store.settings.theme = btn.dataset.themeChoice;
+      saveStore();
+      applyTheme();
+    });
+
+    els.btnResetStats.addEventListener('click', () => {
+      const ok = window.confirm('Tüm test geçmişi ve görülen soru kayıtları sıfırlanacak. Emin misin?');
+      if (!ok) return;
+      const keepSettings = store.settings;
+      store = defaultStore();
+      store.settings = keepSettings;
+      saveStore();
+      updateStatsUI();
+      showToast('İstatistikler sıfırlandı');
+    });
+
+    document.querySelectorAll('.filter-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        quiz.reviewFilter = tab.dataset.filter;
+        updateFilterTabs();
+        renderReviewList();
+      });
+    });
+
+    // Keyboard shortcuts (desktop convenience)
+    document.addEventListener('keydown', (e) => {
+      if (quiz.finished) return;
+      if (els.settingsOverlay.classList.contains('open') || els.gridOverlay.classList.contains('open')) {
+        if (e.key === 'Escape') {
+          closeSheet(els.settingsOverlay);
+          closeSheet(els.gridOverlay);
+        }
+        return;
+      }
+
+      const key = e.key.toLowerCase();
+      const letterIdx = ['a', 'b', 'c', 'd', 'e'].indexOf(key);
+      if (letterIdx !== -1) {
+        selectOption(letterIdx);
+        return;
+      }
+      const numIdx = ['1', '2', '3', '4', '5'].indexOf(key);
+      if (numIdx !== -1) {
+        selectOption(numIdx);
+        return;
+      }
+      if (e.key === 'ArrowRight' || (e.key === 'Enter' && !els.btnNext.disabled)) {
+        goNext();
+      } else if (e.key === 'ArrowLeft') {
+        goPrev();
+      }
+    });
+
+    // Boot fresh quiz on every open (including iOS Safari bfcache restore)
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) {
+        startNewQuiz(false);
+      }
+    });
+
+    function init() {
+      applyTheme();
+      updateSettingsUI();
+      startNewQuiz(false);
+
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
